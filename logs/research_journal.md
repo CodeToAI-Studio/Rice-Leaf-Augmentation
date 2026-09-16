@@ -40,31 +40,34 @@
 
 ### What remains unclear
 
-- Exact fine-tuning strategy for MobileNetV3-Large (how many layers to unfreeze) — not specified in Day 1 spec; need to decide before coding and add to spec if it becomes a fixed rule.
-- Whether ROC-AUC will use sklearn's `multi_class='ovr'` with macro average — need to confirm in evaluation code.
-- GPU/device for inference-time benchmarking — must be consistent across all 36 runs.
-- Class balance in RiceLeafDiseaseBD after 80/10/10 split — need to inspect once data is downloaded (Day 3+).
+- Exact fine-tuning strategy for MobileNetV3-Large (how many layers to unfreeze) — not in the frozen spec yet; decide before coding and lock it if it becomes a fixed rule.
+- Exact MixUp/CutMix/AutoAugment hyperparameters (α, policies) — need a fixed recipe before training starts.
+- Whether ROC-AUC uses one-vs-rest macro average — confirm in evaluation code.
+- Inference-time device must be identical across all 36 runs (Colab T4 class).
+- Exact per-class counts after 80/10/10 on Rice Leaf Disease — inspect after download.
 
 ### Possible AI-agent errors
 
-| Risk | Why it matters | Mitigation |
-|------|----------------|------------|
-| Leaking test images into training | Inflates all metrics | I will verify split indices are saved and disjoint before any training |
-| Applying augmentation to val/test | Invalid comparison | Agent must read `research_spec.md` §5 and §10; I will spot-check dataloader code |
-| Changing hyperparameters after poor results | Invalidates study | Spec is frozen; I reject any PR that modifies `research_spec.md` without my approval |
-| Reporting only the best seed | Cherry-picking | Spec requires mean ± std across seeds 42, 123, 456 |
-| Swapping model architecture | Different research question | Spec locks MobileNetV3-Large |
-| Silent batch-size reduction | Changes effective learning dynamics | Spec says log OOM and stop, not silently change batch size |
-| Using full dataset when 10% is specified | Wrong experimental cell | I will verify subsample counts match expected stratified fractions |
+| Risk | Why it matters | What I personally verify |
+|------|----------------|--------------------------|
+| Test/val images leak into training | Inflates metrics; study invalid | Saved split indices are disjoint |
+| Augmentation applied to val/test | Invalid comparison | Dataloaders: train-only aug |
+| Agent changes architecture/LR/epochs after poor results | Spec drift; cherry-picking | Reject any edit to `research_spec.md` without my approval |
+| Reports only best seed | Cherry-picking | All three seeds logged; mean ± std |
+| Uses MixUp/CutMix on full dataset when cell is “10%” | Wrong experimental cell | Subsample counts ≈ 10/25/50/100% of **train split** |
+| Swaps dataset to CIFAR-10 “for better numbers” | Wrong research question | Dataset remains Rice Leaf Disease |
+| Silent batch-size / LR change on OOM | Confounds results | Fail loudly; do not retune quietly |
+| Confuses inference time with training time | Wrong efficiency claim | Metric is ms/image at batch size 1 |
 
 ### What I will verify (human checkpoint)
 
 - [ ] Split script produces exactly 80/10/10 stratified partitions with no overlap
-- [ ] 10% subsample actually uses ~10% of train split per class (not 10% of whole dataset)
-- [ ] Augmentation pipelines match spec definitions (none/basic/advanced)
-- [ ] Test set is never augmented and is only evaluated once per run
-- [ ] All three seeds produce logged outputs in `experiments/`
-- [ ] Metrics match definitions: macro F1 (unweighted), ROC-AUC (ovr macro)
+- [ ] 10% subsample uses ~10% of **train split** per class (not 10% of whole dataset)
+- [ ] Pipelines match: none / basic (flip/crop/rot/color) / advanced (MixUp, CutMix, AutoAugment)
+- [ ] Test set never augmented; evaluated once per run after training
+- [ ] Seeds 42, 123, 456 all logged under `experiments/`
+- [ ] Metrics: accuracy, macro F1, ROC-AUC (ovr macro), inference time ms/image
+- [ ] No post-hoc changes to frozen conditions for better numbers
 
 ### Five-sentence summary
 
