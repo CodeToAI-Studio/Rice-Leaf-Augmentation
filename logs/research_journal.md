@@ -2,6 +2,21 @@
 
 ---
 
+## 2026-09-16 — Research design locked (title + gap brief)
+
+### Official title
+
+**Evaluating Data Augmentation Strategies for Image Classification Under Limited Training Data: A Controlled Study of Basic vs. Advanced Augmentation**
+
+### Corrections applied after Day 1 draft
+
+- Dataset → **Rice Leaf Disease (Kaggle, ~2,628 images, 6 classes)** — not RiceLeafDiseaseBD
+- Advanced aug → **MixUp, CutMix, AutoAugment** — not affine/blur/erasing
+- Hypothesis → **basic ≥ advanced under limited data**, with lower cost — not “advanced helps most when scarce”
+- Files updated: `README.md`, `configs/research_spec.md`, `day1_research_understanding.md`
+
+---
+
 ## 2026-09-16 — Catch-up Day 1: Research Foundation
 
 ### Completed work
@@ -12,14 +27,15 @@
 - [x] Wrote frozen experiment specification in `configs/research_spec.md`
 - [x] Documented hypothesis, metrics, and AI-agent integrity rules
 - [x] Identified terms still needing deeper study
+- [x] Locked official title and corrected dataset/hypothesis from full research brief
 
 ### What I learned
 
 - The study is a **factorial experiment**: augmentation (3 levels) × training-data fraction (4 levels) × seeds (3) = 36 runs.
 - **10/25/50/100%** refers to subsampling the **training split only**, after a fixed 80/10/10 stratified split — not the whole dataset.
-- **RiceLeafDiseaseBD** is ideal because it matches the deployment scenario: smartphone photos, Bangladesh field conditions, expert-validated labels, six disease classes.
-- **MobileNetV3-Large** balances accuracy and inference speed for mobile deployment — inference time is an explicit metric, not an afterthought.
-- The **hypothesis** is scarcity-driven: augmentation helps most when data is limited (10–25%), and advanced > basic > none; gaps should shrink at 100%.
+- **Rice Leaf Disease (Kaggle)** is the primary dataset: small, balanced, agricultural, under-studied for this RQ.
+- **MobileNetV3-Large** is the fixed model (~5.4M params, Colab Free compatible).
+- The **hypothesis** is: basic ≥ advanced under limited data (10–50%), with lower computational cost.
 - `research_spec.md` is the **contract** for any AI agent — it must not be changed to chase better numbers.
 
 ### What remains unclear
@@ -54,21 +70,21 @@
 
 *(Also in README.md)*
 
-Rice farmers in Bangladesh need early, accurate disease detection from smartphone photos, but collecting large labeled datasets in the field is expensive and slow. This study asks whether data augmentation can compensate when only 10–100% of the available training data is labeled, using MobileNetV3-Large on the RiceLeafDiseaseBD dataset (6 classes, ~9,769 field images). We run a controlled 3×4 factorial experiment: three augmentation levels (none, basic, advanced) crossed with four training-data fractions (10%, 25%, 50%, 100%), with an 80/10/10 stratified split and three random seeds. Performance is measured by test-set accuracy, macro F1, ROC-AUC, and inference time — with no test-set augmentation and no changes to the experimental design after results are seen. The expected contribution is practical guidance on which augmentation strategy to use under real-world labeling constraints, supporting deployable disease-detection tools for resource-limited agricultural settings.
+Small labeled datasets are common in agriculture, and recent surveys show augmentation can improve small-dataset performance by roughly 15–43%, but the optimal strategy remains dataset-dependent. This study asks how none, basic, and advanced augmentation affect MobileNetV3-Large accuracy when only 10–100% of the Rice Leaf Disease training split is used (2,628 images, 6 balanced classes). We run a controlled 3×4 factorial experiment with three seeds, an 80/10/10 stratified split, and fixed training rules. Performance is measured by test accuracy, macro F1, ROC-AUC, and inference time, with no test-set augmentation and no post-hoc design changes. The expected contribution is empirical guidelines for choosing basic vs. advanced augmentation under limited labeling budgets on an agricultural dataset.
 
 ### 2-minute explanation practice (done in session)
 
 **Problem → Gap → Experiment → Metrics → Contribution**
 
-*Problem:* Rice leaf diseases reduce yields in Bangladesh; farmers need fast diagnosis from phone photos but cannot easily collect thousands of labeled images.
+*Problem:* Small agricultural image datasets need strong classifiers, but labeling is expensive and the best augmentation strategy under limited data is unclear.
 
-*Gap:* Prior work applies one augmentation recipe and reports one result — we do not know systematically which augmentation level works at which data budget.
+*Gap:* Surveys call for systematic basic-vs-advanced comparisons under 10–100% training data on domain-specific datasets — not only CIFAR-10 / Tiny ImageNet.
 
-*Experiment:* Train MobileNetV3-Large on RiceLeafDiseaseBD with three augmentation levels and four training-data sizes (10–100%), fixed 80/10/10 split, three seeds, 36 total runs.
+*Experiment:* Train MobileNetV3-Large on Rice Leaf Disease with none/basic/advanced × 10/25/50/100%, fixed 80/10/10 split, three seeds, 36 runs. Hypothesis: basic ≥ advanced under limited data, with lower cost.
 
-*Metrics:* Test accuracy, macro F1, ROC-AUC, and inference time — chosen to capture overall performance, class balance, ranking quality, and deployability.
+*Metrics:* Test accuracy, macro F1, ROC-AUC, inference time; paired t-test and Cohen's d.
 
-*Contribution:* Actionable guidance for building mobile disease classifiers when labeling is limited — which augmentation to use and when extra labeling stops mattering.
+*Contribution:* Empirical guidelines for augmentation strategy selection under limited training data on an agricultural dataset.
 
 ### Next task
 
