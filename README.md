@@ -50,7 +50,7 @@ Tested on Windows 11 with one NVIDIA RTX 3050 6 GB laptop GPU. Commands are run 
 
 ```bash
 pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu130
-python -I -m pytest -q tests        # 36 tests: split leakage, pipelines, metrics, analysis, figures, preflight
+python -I -m pytest -q tests        # 38 tests: split leakage, pipelines, metrics, analysis, figures, preflight, manuscript filler
 ```
 
 **2. Data.** Put each dataset in the folder named in [data/raw/DOWNLOADS.md](data/raw/DOWNLOADS.md); the exact image roots are listed at the top of `src/audit/data_audit.py`. The Kaggle dataset downloads without a login:
@@ -87,7 +87,7 @@ python -I tools/make_results.py              # writes results/analysis/ and figu
 python -I tools/make_results.py --synthetic  # the same pipeline on fake results, as a code test
 ```
 
-It first runs a preflight: every planned run present and complete, configs matching the plan, finite logits, checkpoints and split hashes, one GPU and one software setup, and training code identical to `prereg-v1.0`. It refuses to analyse anything if a planned run is missing (the only allowed gap is the pre-registered cut, with `--accept-cut`). Then it runs the pre-registered analysis (`src/analysis/analyze.py`), figures 1–7 (`src/figures/results_figures.py`), the Grad-CAM figure (`src/figures/gradcam.py`), and writes `MANIFEST.md` with the SHA-256 of every output.
+It first runs a preflight: every planned run present and complete, configs matching the plan, finite logits, checkpoints and split hashes, one GPU and one software setup, and training code identical to `prereg-v1.0`. It refuses to analyse anything if a planned run is missing (the only allowed gap is the pre-registered cut, with `--accept-cut`). Then it runs the pre-registered analysis (`src/analysis/analyze.py`), figures 1–7 (`src/figures/results_figures.py`), the Grad-CAM figure (`src/figures/gradcam.py`), and writes `MANIFEST.md` with the SHA-256 of every output. Last, `tools/fill_results.py` fills the `{{...}}` number tokens in the manuscript draft from the analysis files into `paper/draft/manuscript_filled.md`, so no number in the paper is copied by hand; it stops if any token has no value, and never writes synthetic numbers into `paper/`.
 
 ## Repository map
 

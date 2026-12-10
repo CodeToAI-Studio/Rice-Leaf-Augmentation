@@ -12,6 +12,8 @@ Steps:
   3. Figures 1-7 (src/figures/results_figures.py).
   4. Figure 8, Grad-CAM (src/figures/gradcam.py; needs the 100% seed-42 main checkpoints).
   5. MANIFEST.md: git commit, timings, and the SHA-256 of every output file.
+  6. Manuscript numbers (tools/fill_results.py): a filled copy of the draft; the draft itself
+     is not modified.
 
 Pre-registration guard: on real results the pipeline stops at the preflight unless every
 planned run is present. The only allowed gap is the pre-registered cut (runs marked
@@ -57,6 +59,25 @@ def git(*args) -> str:
 def read_plan(path: Path):
     with open(path, encoding="utf-8") as fh:
         return list(csv.DictReader(fh))
+
+
+def add_synthetic_d14(res: Path):
+    """Synthetic mode only: D14 runs made from the synthetic main none/basic 100% runs, with the
+    leaky protocol's (fake) higher accuracy, so the D14 code path is exercised. Lives here, not
+    in src/, so the per-run code fingerprint does not change while the real runs are going."""
+    import shutil
+    for src in sorted((res / "main").glob("mnv3_kaggle_*_f100_s*")):
+        arm = src.name.split("_")[2]
+        if arm not in ("none", "basic"):
+            continue
+        dst = res / "d14" / src.name.replace("mnv3_kaggle_", "mnv3_kaggle_leaky_")
+        if dst.exists():
+            continue
+        shutil.copytree(src, dst)
+        m = json.loads((dst / "metrics.json").read_text())
+        m["config"] |= {"block": "d14", "dataset": "kaggle_leaky", "run_id": dst.name}
+        m["test"]["accuracy"] = min(1.0, m["test"]["accuracy"] + 0.06)
+        (dst / "metrics.json").write_text(json.dumps(m))
 
 
 def plan_from_results(res: Path):
@@ -229,6 +250,7 @@ def main(argv=None):
         res, ana, fig = base / "runs", base / "analysis", base / "figures"
         if not (res / "SYNTHETIC").exists():
             subprocess.run([sys.executable, "-I", "src/analysis/synthetic.py", str(res)], cwd=ROOT, check=True)
+        add_synthetic_d14(res)
         plan = plan_from_results(res)
         plan_path = None
     else:
@@ -261,6 +283,7 @@ def main(argv=None):
         step("figure 8 (Grad-CAM)", ["src/figures/gradcam.py"], timings)
     (ana / "MANIFEST.md").write_text(manifest([ana, fig], timings, res, a.synthetic, started),
                                      encoding="utf-8")
+    step("manuscript numbers", ["tools/fill_results.py", "--analysis", str(ana)], timings)
     print(f"\ndone: {ana / 'report.md'}, figures in {fig}, manifest {ana / 'MANIFEST.md'}")
     return 0
 
