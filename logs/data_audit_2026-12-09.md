@@ -50,7 +50,7 @@ One copy per duplicate group; RiceLeafBD camera files only (Healthy); Dhan-Shoma
 | Leaf blast | BD5 581, Sethy 80, Dhan-Shomadhan 74 | 735 |
 | Leaf scald | Dhan-Shomadhan 74 | 74 |
 | Narrow brown spot | BD5 398 | 398 |
-| **Total** | 5 independent sources | **2,401** |
+| **Total** | 4 independent sources (corrected 2026-12-10; first version said 5) | **2,401** |
 
 Imbalanced, so report macro-F1, per-class F1, and results per source.
 

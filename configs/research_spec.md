@@ -47,7 +47,7 @@ Measure how the four augmentation arms affect MobileNetV3-Large on a deduplicate
 
 ### 3.3 External test set (primary-dataset models only)
 
-Five independent sources, evaluation only, never used for training, validation or any choice.
+Four independent sources (Sethy et al. 2020, Dhan-Shomadhan, RiceLeafBD, RiceLeafDisease-BD5), evaluation only, never used for training, validation or any choice.
 
 | Class | Sources (distinct photos) | Total |
 |---|---|---:|
@@ -258,3 +258,4 @@ None yet. Any later deviation goes into `logs/deviations.md` with the date, what
 | 0.3 | 2026-12-08 | Split the single advanced arm into a policy arm and a mixed-sample arm; runs 36 → 48; added H2, planned contrasts with Holm correction, required per-class F1/confusion matrices | The bundled arm could not attribute effects (Ravindran & Tomasi 2023). Decided before any download or training |
 | **1.0** | **2026-12-10** | **LOCKED.** Framework PyTorch (was TensorFlow); deduplicated primary dataset (1,382 photos); per-seed group-aware 70/15/15 splits (was one 80/10/10); nested per-seed fractions; exact pipelines with vertical flip; policy arm gets the basic geometry; two-stage fine-tuning, up to 60 epochs (was full network at lr 1e-3, 20 epochs); 5 seeds (was 3); evaluation by whole-image resize; external test, corruption and calibration added; second model (EfficientNet-B0) and second dataset (RiceLeafDiseaseBD); leaky-protocol replication (D14); H1 margin δ = 2; runs 48 → 250 | Data audit (47% copies in Kaggle; random splits leak 65% of test images) and the author's decisions of 2026-12-10. Decided before any training |
 | 1.0.1 | 2026-12-10 | Run order: cuttable runs placed last (§8). Implementation detail, written before any run | Makes the pre-registered cut order workable |
+| 1.0.2 | 2026-12-10 | Erratum: the external test set has 4 sources, not 5 (§3.3 text only; the images, rules and counts are unchanged) | Counting error found while making figure 7 |

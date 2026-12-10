@@ -311,3 +311,26 @@ This will batch-import all metadata, link the PDFs, and preserve the "Problem/Me
 ### Biology check signed off (2026-12-10)
 
 - The author kept all four augmentation arms as locked. Spec §5.5 records it; the colour changes (AutoAugment) and lesion covering (CutMix) will be reported with the example figures.
+
+### Pre-registration tag and main runs started (2026-12-10 22:45)
+
+- Commit 08a89ac tagged `prereg-v1.0` (protocol v1.0 locked; no test, external or corruption result existed). Copyrighted PDFs, Office lock files and smoke outputs added to .gitignore.
+- Started the 250-run plan in the background (`python -I src/run_plan.py run --limit 250`, log `logs/main_runs.log`). Run 1 (main, mnv3 mixed 25% seed 42) finished in 57 s with all outputs present (test, external by source, 12 corruption cells, checkpoint, 2 workers, correct split file).
+
+### Correction (2026-12-10)
+
+- The external test set comes from **4** sources (Sethy, Dhan-Shomadhan, RiceLeafBD, BD5), not 5 as written in earlier entries, the audit log, the decision sheet, spec §3.3 and the draft. Corrected in all of them (spec erratum 1.0.2). Images, rules and the 2,401 count are unchanged.
+
+### Result figure scripts (2026-12-10, night)
+
+- `src/figures/results_figures.py`: figures 1-7 (macro-F1 vs training fraction, per-class F1 change, cost, confusion, reliability, corruption, external by source). Written before any result and drawn only on synthetic data (`src/analysis/synthetic.py`); the titles carry "SYNTHETIC DATA" whenever the SYNTHETIC marker file is present. Fixed overlaps found by eye (legends, end labels, tick labels). `tests/test_figures.py` added; 35 tests pass.
+- `src/figures/gradcam.py`: figure 8 (Grad-CAM, one random test leaf per class, seed-42 split, 100% checkpoints, single-hue blue overlay). `--code-check` draws it from the pilot validation images with the ImageNet backbone and a seeded random head, writes to `figures/_synthetic_test/`, and printed "maps with signal: 24 of 24". The real figure needs the main checkpoints.
+- Figures are saved as PNG (250 dpi) + SVG: PDF export is blocked on this laptop by Windows Application Control (fontTools DLL). SVG converts to PDF at submission time if a venue asks for it.
+- Main runs at this point: 17/250 done, no retries.
+
+### References added (2026-12-10, night)
+
+- 18 entries added to `references/research_project.bib` (30 in total): the 15 listed in the draft (Sethy as paper + dataset) plus Savary et al. 2019 (rice yield losses) and Barz & Denzler 2020 (CIFAR near-duplicates) for two placeholders that had no source.
+- Checked against primary records: journal DOIs on Crossref, Mendeley datasets on DataCite, preprints on arXiv, ICML pages on PMLR, the ICLR venue from the arXiv comment, the NeurIPS venue from Semantic Scholar. DBLP and JSTOR answered with bot checks and were not used.
+- Not checked online (marked AUTHOR CHECK in the .bib): the Kaggle uploader's full display name, and Holm 1979 (standard citation, no DOI).
+- All `[CITE]` placeholders in `paper/draft/manuscript.md` now hold Pandoc `[@key]` citations; every cited key exists in the .bib.
