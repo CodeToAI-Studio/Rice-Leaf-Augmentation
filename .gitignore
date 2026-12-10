@@ -36,3 +36,4 @@ top5_papers_lit_review/*.pdf
 # Throwaway smoke-test outputs
 results/smoke/
 experiments/smoke/
+results/_synthetic_pipeline/

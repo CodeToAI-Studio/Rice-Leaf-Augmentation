@@ -334,3 +334,16 @@ This will batch-import all metadata, link the PDFs, and preserve the "Problem/Me
 - Checked against primary records: journal DOIs on Crossref, Mendeley datasets on DataCite, preprints on arXiv, ICML pages on PMLR, the ICLR venue from the arXiv comment, the NeurIPS venue from Semantic Scholar. DBLP and JSTOR answered with bot checks and were not used.
 - Not checked online (marked AUTHOR CHECK in the .bib): the Kaggle uploader's full display name, and Holm 1979 (standard citation, no DOI).
 - All `[CITE]` placeholders in `paper/draft/manuscript.md` now hold Pandoc `[@key]` citations; every cited key exists in the .bib.
+
+### One-command results pipeline (2026-12-10, late night)
+
+- `tools/make_results.py`: preflight → pre-registered analysis → figures 1-7 → Grad-CAM → MANIFEST.md (git commit, timings, SHA-256 of each output). On synthetic data the whole thing takes ~40 s with B = 10,000.
+- Preflight checks every planned run: present, config matches the plan, all sections (12 corruption cells, 4 external sources), finite logits, checkpoint, split file hash unchanged, single GPU and software version set. It refuses to run the analysis on real results unless all 250 runs are present; the only allowed gap is the pre-registered cut (cuttable runs, `--accept-cut`). Tested in `tests/test_make_results.py`.
+- Found while building it: each run's `code_sha256` fingerprints all of `src/`, so adding figure scripts during the runs gives 5 distinct values so far. The training code itself (`train.py`, `models.py`, `metrics.py`, `data/`, `run_plan.py`) is byte-identical to `prereg-v1.0`; the preflight checks this against the tag and reports it. The pipeline lives in `tools/` so it doesn't change the fingerprint again; no more files go into `src/` until the runs finish.
+- Run on the real (incomplete) results it stopped at the preflight as intended: 27/250 present, nothing analysed.
+
+### README and requirements (2026-12-11, ~00:30)
+
+- README rewritten for the locked design (it still described the 48-run v0.3 plan): design and blocks, hypotheses, datasets with licences, step-by-step reproduction, results pipeline, integrity notes. `requirements.txt` pins the versions every run recorded.
+- Checked: all 16 split files rebuild byte-identically with the README's commands; CLI flags, links and paths match the code.
+- Found: 10 committed figures contain thumbnails of Kaggle images (audit comparison sheets with `kaggle`, `aug_examples_kaggle.png`), in history since 08a89ac. No remote exists, so nothing has been published. Listed under "Before a public release" in the README; how to leave them out is the author's decision.
