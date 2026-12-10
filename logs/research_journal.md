@@ -347,3 +347,10 @@ This will batch-import all metadata, link the PDFs, and preserve the "Problem/Me
 - README rewritten for the locked design (it still described the 48-run v0.3 plan): design and blocks, hypotheses, datasets with licences, step-by-step reproduction, results pipeline, integrity notes. `requirements.txt` pins the versions every run recorded.
 - Checked: all 16 split files rebuild byte-identically with the README's commands; CLI flags, links and paths match the code.
 - Found: 10 committed figures contain thumbnails of Kaggle images (audit comparison sheets with `kaggle`, `aug_examples_kaggle.png`), in history since 08a89ac. No remote exists, so nothing has been published. Listed under "Before a public release" in the README; how to leave them out is the author's decision.
+
+### Introduction and related work drafted (2026-12-11, ~01:00)
+
+- `paper/draft/manuscript.md` §1 and §2 are now prose (about 815 words each), marked as drafts for the author to rewrite. No result of this study is used.
+- Each claim was checked before writing: Ravindran, Geiping, Abiyyu, Huang, Gheorghiu and AutoAugment against the full-text extracts; Balestriero (arXiv), Villamar-Barros and Barz & Denzler (Crossref) and Savary (Nature page) against their abstracts; Haikal against the abstract as recorded in the literature review (no public abstract record). Audit numbers from `logs/data_audit_2026-12-09.md`; training sizes from the seed-42 split summary.
+- Corrections found on the way: the outline listed Cao et al. 2023 as a rice study (it is a general mixed-sample survey; moved to the surveys); the .bib note for Gheorghiu et al. described MixUp/CutMix comparisons that the paper does not report (note corrected). A sentence claiming advanced augmentation costs more to train was removed: no checked source supports it, and the study measures it.
+- Savary et al. cover pathogens *and pests*; the text says so.
