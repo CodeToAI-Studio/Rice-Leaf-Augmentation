@@ -1,0 +1,136 @@
+{
+  "config": {
+    "run_id": "mnv3_kaggle_policy_f100_s7",
+    "block": "pilot",
+    "model": "mnv3",
+    "weights": "MobileNet_V3_Large_Weights.IMAGENET1K_V2",
+    "dataset": "kaggle",
+    "arm": "policy",
+    "fraction": 1.0,
+    "seed": 7,
+    "pilot": true,
+    "smoke": false,
+    "classes": [
+      "BLB",
+      "BS",
+      "H",
+      "LB",
+      "LS",
+      "NBS"
+    ],
+    "n_train": 966,
+    "n_val": 208,
+    "n_test": 208,
+    "split_file": "data/splits/pilot/kaggle/seed7.csv",
+    "split_sha256": "f85de84fb7d6d85c3c2c23f2413fc2f5dea3c72f357a5c9376917d3d2ba8d503",
+    "schedule": {
+      "stage1_epochs": 5,
+      "stage1_lr": 0.001,
+      "stage2_max": 60,
+      "stage2_lr": 0.0001,
+      "patience": 10,
+      "min_stage2": 10,
+      "batch": 32
+    },
+    "unfreeze_from": 11,
+    "workers": 4,
+    "spec": "configs/research_spec.md v1.0",
+    "code_sha256": "2f494d3132f767ce7d5a0447eddc72110fdb9a0c6141161c489c31cf09c28d3d",
+    "versions": {
+      "python": "3.13.15",
+      "torch": "2.14.0+cu130",
+      "torchvision": "0.29.0+cu130",
+      "numpy": "2.5.2",
+      "cuda": "13.0",
+      "cudnn": 92400
+    },
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "host": "LAPTOP-16E1L092",
+    "started": "2026-12-10T22:08:19"
+  },
+  "training": {
+    "train_seconds": 43.416870400000334,
+    "epochs": 21,
+    "stopped": "early_stopping",
+    "best_epoch": 11,
+    "best_val_loss": 0.11622060090303421,
+    "train_images_seen": 20286,
+    "images_per_second": 467.2377307047871,
+    "energy_wh": 0.46726237855331904,
+    "mean_power_w": 33.84794339622641,
+    "energy_note": null
+  },
+  "val": {
+    "n": 208,
+    "accuracy": 0.9663461538461539,
+    "macro_f1": 0.96880417446779,
+    "per_class_f1": [
+      1.0,
+      0.8985507246376812,
+      0.9824561403508771,
+      0.95,
+      1.0,
+      0.9818181818181818
+    ],
+    "confusion": [
+      [
+        27,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        31,
+        2,
+        4,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        56,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        38,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        22,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        27
+      ]
+    ],
+    "ece": 0.021722149677001503,
+    "nll": 0.11622060835361481,
+    "brier": 0.056478939154113054,
+    "roc_auc": 0.9978111524379926,
+    "temperature": 1.0520747758787565,
+    "ece_ts": 0.02033402183308047,
+    "nll_ts": 0.11602472513914108,
+    "brier_ts": 0.05670717747197188
+  },
+  "inference_ms_bs1_fp32": 6.1842000013712095,
+  "finished": "2026-12-10T22:09:16"
+}

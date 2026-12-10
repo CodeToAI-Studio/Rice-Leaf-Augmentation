@@ -1,92 +1,59 @@
-# Evaluating Data Augmentation Strategies for Image Classification Under Limited Training Data: A Controlled Study of Basic vs. Advanced Augmentation
+# Data augmentation under limited training data
 
-Systematic 3×4 factorial study of **none / basic / advanced** augmentation under **10% / 25% / 50% / 100%** training data on the Rice Leaf Disease dataset with MobileNetV3-Large.
+This repository contains the planning, literature review, and implementation notes for a proposed image-classification study. It does not yet contain the rice-leaf dataset, experiment code, trained models, or results. The project asks whether a simple augmentation pipeline can match a more complex one when the available training data are limited.
 
----
+## Research question
 
-## Research Title
+How do no augmentation, a basic image-augmentation pipeline, and two advanced pipelines (policy-based AutoAugment; mixed-sample MixUp/CutMix) affect MobileNetV3-Large performance when 10%, 25%, 50%, or 100% of the training portion of a rice leaf disease dataset is available?
 
-**Evaluating Data Augmentation Strategies for Image Classification Under Limited Training Data: A Controlled Study of Basic vs. Advanced Augmentation**
+The study will also record training-time resource use. Any claim that one approach is less computationally expensive will be based on measured training time and throughput, not on inference latency alone.
 
-## Research Question
+## Planned design
 
-How does data augmentation strategy (none, basic, advanced) affect image classification accuracy under limited training data (10%, 25%, 50%, 100%), and does basic augmentation achieve comparable or better performance than advanced augmentation with lower computational cost?
+| Factor | Planned levels |
+|---|---|
+| Augmentation | none; basic; policy (AutoAugment); mixed-sample (MixUp/CutMix) |
+| Training data | 10%; 25%; 50%; 100% of the training split |
+| Model | ImageNet-pretrained MobileNetV3-Large |
+| Repetitions | seeds 42, 123, and 456 |
+| Split | one stratified 80/10/10 train/validation/test split |
 
----
+This yields 48 planned training runs (4 augmentation × 4 fractions × 3 seeds). The advanced arm was split in spec v0.3 so that each advanced family can be tested on its own. Validation and test images will not be augmented. Test data will be held aside until each run has selected its checkpoint using validation loss.
 
-## Research Summary (5 sentences)
+The exact implementation of the basic, policy and mixed-sample pipelines has not yet been locked (proposed defaults are in the spec). The unanswered settings are listed in the research specification and must be decided, documented, and versioned before the first run. No result should be treated as confirmatory unless it follows that locked protocol.
 
-Small labeled datasets are common in agriculture, and recent surveys show augmentation can improve small-dataset performance by roughly 15–43%, but the optimal strategy remains dataset-dependent. This study asks how none, basic, and advanced augmentation affect MobileNetV3-Large accuracy when only 10–100% of the Rice Leaf Disease training split is used (2,628 images, 6 balanced classes). We run a controlled 3×4 factorial experiment with three seeds, an 80/10/10 stratified split, and fixed training rules. Performance is measured by test accuracy, macro F1, ROC-AUC, and inference time, with no test-set augmentation and no post-hoc design changes. The expected contribution is empirical guidelines for choosing basic vs. advanced augmentation under limited labeling budgets on an agricultural dataset.
+## Current status
 
----
+Literature notes, a full literature review with a top-5 reading list (`references/literature_review_top5.md`, 2026-12-08), the top-5 PDFs (`top5_papers_lit_review/`, all 5) and a preliminary related-work draft are available. The protocol is at spec v0.3 (four augmentation conditions, 48 runs). The roadmap was rewritten on 2026-12-08 (v5) for a **university submission on Thu 2026-12-31** and a **peer-reviewed journal/conference submission around Fri 2027-01-08**. It has full scope plus rigour and publication additions, and human and technical tasks are split. Protocol lock and venue choice Dec 10, runs on the local RTX 3050 by Dec 14, full draft in the venue template Dec 20, supervisor Dec 21; the authoritative tracker is [ROADMAP.md](ROADMAP.md). The original September plan is archived in `logs/archive/`. There are no completed study runs.
 
-## Project Structure
+## Repository map
 
 ```text
 research-project/
-├── data/
-├── notebooks/
-├── src/
-├── configs/
-│   └── research_spec.md   ← READ THIS BEFORE ANY EXPERIMENT
-├── experiments/
-├── results/
-├── figures/
-├── models/
-├── paper/
-├── references/
-├── logs/
-├── day1_research_understanding.md
-└── README.md
+|- configs/       study specification and decision log
+|- data/          raw and processed data (not committed)
+|- experiments/   per-run logs and configuration snapshots
+|- figures/       generated figures
+|- logs/          dated working notes and source audits
+|- models/        checkpoints (not committed)
+|- notebooks/     learning exercises, separate from the study pipeline
+|- paper/         manuscript drafts
+|- references/    PDFs, source notes, and BibTeX
+|- results/       run-level and aggregate results
+`- src/           experiment implementation
 ```
-
----
 
 ## Dataset
 
-**Rice Leaf Disease** (Kaggle, ~2,628 images, 6 classes, balanced)  
-- Classes: Bacterial Leaf Blight, Brown Spot, Healthy, Leaf Blast, Leaf Scald, Narrow Brown Spot  
-- Place raw files in: `data/raw/rice_leaf_disease/`  
-- Backup: Plant Insect (BAU-Insectv2)
+The proposed primary dataset is the six-class Rice Leaf Disease dataset hosted on Kaggle (approximately 2,628 images according to the project brief). Before use, record the dataset URL, version or download date, licence, class counts, image-integrity checks, and any exclusion decisions in the experiment log. Store it under `data/raw/rice_leaf_disease/`.
 
----
+## Reading the project
 
-## Experimental Design (frozen)
+Start with [configs/research_spec.md](configs/research_spec.md), then read the literature review in [references/literature_review_top5.md](references/literature_review_top5.md). The older [references/literature_summary.md](references/literature_summary.md) predates the v0.3 split of the advanced arm. The related-work draft is provisional and should be revised against the verified bibliography before submission.
 
-See [`configs/research_spec.md`](configs/research_spec.md).
+## Research integrity
 
-| Factor | Levels |
-|--------|--------|
-| Augmentation | none, basic (flip/crop/rotation/color), advanced (MixUp, CutMix, AutoAugment) |
-| Training data | 10%, 25%, 50%, 100% of train split |
-| Model | MobileNetV3-Large (ImageNet pretrained) |
-| Split | 80% / 10% / 10% stratified |
-| Seeds | 42, 123, 456 |
-| Epochs | 20 max, early stopping patience 5 |
-| Optimizer | Adam, lr = 0.001 |
-
-**Total runs:** 36 (3 × 4 × 3)
-
-**Hypothesis:** Basic augmentation achieves comparable or better accuracy than advanced under limited data (10–50%), with lower computational cost.
-
----
-
-## Metrics
-
-- Accuracy  
-- Macro F1  
-- ROC-AUC (one-vs-rest macro)  
-- Inference time (ms/image)  
-- Statistical tests: paired t-test (p < 0.05), Cohen's d
-
----
-
-## Research Journal
-
-[`logs/research_journal.md`](logs/research_journal.md)
-
----
-
-## Integrity
-
-Do **not** modify `configs/research_spec.md` to improve numbers after seeing results. Report what the spec produces.
+- Do not change a locked condition after inspecting test results.
+- Keep split indices, configuration files, seed-level metrics, and failed-run records.
+- Report all planned seeds and any deviations from the protocol.
+- Treat the literature gap as a scoped statement about the reviewed corpus, not as a claim of absolute novelty.

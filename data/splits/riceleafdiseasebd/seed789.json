@@ -1,0 +1,88 @@
+{
+  "config": {
+    "dataset": "munna",
+    "dedup": true,
+    "ratios": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "seeds": [
+      42,
+      123,
+      456,
+      789,
+      2026
+    ],
+    "per_seed": true,
+    "fixed_split_seed": 2026,
+    "leaky": false,
+    "seed": 789
+  },
+  "inputs_sha256": {
+    "manifest.csv": "c62cf9cacf1553b61af48ef41dfeed7dacddf07dccaa523965283a2d77d3cf9d",
+    "dup_groups.csv": "fb8ceb8363418ce0704fa2b2638701e2f58d682d4342546bf7ac8cc1b1d473ec",
+    "exact_duplicates.csv": "640769b39a0c72f7c09fd589e147612eae61d011714667364d0f8c1c6b5636ce",
+    "near_pairs.csv": "d1913c38c5c60ea341d20f6ae44afb93140c8535acd93b6528faf8a99a5e7793"
+  },
+  "counts": {
+    "test": {
+      "BS": 301,
+      "H": 231,
+      "LB": 183,
+      "x_leaf_smut": 102,
+      "x_sheath_blight": 251,
+      "x_tungro": 306
+    },
+    "train": {
+      "BS": 1407,
+      "H": 1077,
+      "LB": 856,
+      "x_leaf_smut": 477,
+      "x_sheath_blight": 1171,
+      "x_tungro": 1425
+    },
+    "val": {
+      "BS": 301,
+      "H": 231,
+      "LB": 183,
+      "x_leaf_smut": 102,
+      "x_sheath_blight": 251,
+      "x_tungro": 306
+    }
+  },
+  "train_by_fraction": {
+    "0.1": {
+      "BS": 141,
+      "H": 108,
+      "LB": 86,
+      "x_leaf_smut": 48,
+      "x_sheath_blight": 118,
+      "x_tungro": 143
+    },
+    "0.25": {
+      "BS": 352,
+      "H": 270,
+      "LB": 214,
+      "x_leaf_smut": 120,
+      "x_sheath_blight": 293,
+      "x_tungro": 357
+    },
+    "0.5": {
+      "BS": 704,
+      "H": 539,
+      "LB": 428,
+      "x_leaf_smut": 239,
+      "x_sheath_blight": 586,
+      "x_tungro": 713
+    },
+    "1.0": {
+      "BS": 1407,
+      "H": 1077,
+      "LB": 856,
+      "x_leaf_smut": 477,
+      "x_sheath_blight": 1171,
+      "x_tungro": 1425
+    }
+  }
+}

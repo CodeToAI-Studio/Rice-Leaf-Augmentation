@@ -1,0 +1,22 @@
+{
+  "config": {
+    "rules": "D13 option b"
+  },
+  "inputs_sha256": {
+    "manifest.csv": "c62cf9cacf1553b61af48ef41dfeed7dacddf07dccaa523965283a2d77d3cf9d",
+    "dup_groups.csv": "fb8ceb8363418ce0704fa2b2638701e2f58d682d4342546bf7ac8cc1b1d473ec",
+    "exact_duplicates.csv": "640769b39a0c72f7c09fd589e147612eae61d011714667364d0f8c1c6b5636ce",
+    "near_pairs.csv": "d1913c38c5c60ea341d20f6ae44afb93140c8535acd93b6528faf8a99a5e7793"
+  },
+  "counts": {
+    "external": {
+      "BLB": 75,
+      "BS": 149,
+      "H": 970,
+      "LB": 735,
+      "LS": 74,
+      "NBS": 398
+    }
+  },
+  "train_by_fraction": {}
+}

@@ -1,0 +1,88 @@
+{
+  "config": {
+    "dataset": "kaggle",
+    "dedup": false,
+    "ratios": [
+      0.8,
+      0.1,
+      0.1
+    ],
+    "seeds": [
+      42,
+      123,
+      456,
+      789,
+      2026
+    ],
+    "per_seed": true,
+    "fixed_split_seed": 2026,
+    "leaky": true,
+    "seed": 2026
+  },
+  "inputs_sha256": {
+    "manifest.csv": "c62cf9cacf1553b61af48ef41dfeed7dacddf07dccaa523965283a2d77d3cf9d",
+    "dup_groups.csv": "fb8ceb8363418ce0704fa2b2638701e2f58d682d4342546bf7ac8cc1b1d473ec",
+    "exact_duplicates.csv": "640769b39a0c72f7c09fd589e147612eae61d011714667364d0f8c1c6b5636ce",
+    "near_pairs.csv": "d1913c38c5c60ea341d20f6ae44afb93140c8535acd93b6528faf8a99a5e7793"
+  },
+  "counts": {
+    "test": {
+      "BLB": 44,
+      "BS": 44,
+      "H": 44,
+      "LB": 44,
+      "LS": 44,
+      "NBS": 44
+    },
+    "train": {
+      "BLB": 350,
+      "BS": 350,
+      "H": 350,
+      "LB": 350,
+      "LS": 350,
+      "NBS": 350
+    },
+    "val": {
+      "BLB": 44,
+      "BS": 44,
+      "H": 44,
+      "LB": 44,
+      "LS": 44,
+      "NBS": 44
+    }
+  },
+  "train_by_fraction": {
+    "0.1": {
+      "BLB": 35,
+      "BS": 35,
+      "H": 35,
+      "LB": 35,
+      "LS": 35,
+      "NBS": 35
+    },
+    "0.25": {
+      "BLB": 88,
+      "BS": 88,
+      "H": 88,
+      "LB": 88,
+      "LS": 88,
+      "NBS": 88
+    },
+    "0.5": {
+      "BLB": 175,
+      "BS": 175,
+      "H": 175,
+      "LB": 175,
+      "LS": 175,
+      "NBS": 175
+    },
+    "1.0": {
+      "BLB": 350,
+      "BS": 350,
+      "H": 350,
+      "LB": 350,
+      "LS": 350,
+      "NBS": 350
+    }
+  }
+}

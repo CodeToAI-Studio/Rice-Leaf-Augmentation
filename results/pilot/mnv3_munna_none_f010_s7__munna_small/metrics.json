@@ -1,0 +1,136 @@
+{
+  "config": {
+    "run_id": "mnv3_munna_none_f010_s7",
+    "block": "pilot",
+    "model": "mnv3",
+    "weights": "MobileNet_V3_Large_Weights.IMAGENET1K_V2",
+    "dataset": "munna",
+    "arm": "none",
+    "fraction": 0.1,
+    "seed": 7,
+    "pilot": true,
+    "smoke": false,
+    "classes": [
+      "BS",
+      "H",
+      "LB",
+      "x_leaf_smut",
+      "x_sheath_blight",
+      "x_tungro"
+    ],
+    "n_train": 644,
+    "n_val": 1374,
+    "n_test": 1374,
+    "split_file": "data/splits/pilot/riceleafdiseasebd/seed7.csv",
+    "split_sha256": "6cc1cb9f7704414e319188fb36f8cd7eecb4585955dbe0d07b323ce4c79ef2cd",
+    "schedule": {
+      "stage1_epochs": 5,
+      "stage1_lr": 0.001,
+      "stage2_max": 60,
+      "stage2_lr": 0.0001,
+      "patience": 10,
+      "min_stage2": 10,
+      "batch": 32
+    },
+    "unfreeze_from": 11,
+    "workers": 4,
+    "spec": "configs/research_spec.md v1.0",
+    "code_sha256": "13af76bf5ef59e9e26960e4efe390f72431802e2b5278655e9e206188560380f",
+    "versions": {
+      "python": "3.13.15",
+      "torch": "2.14.0+cu130",
+      "torchvision": "0.29.0+cu130",
+      "numpy": "2.5.2",
+      "cuda": "13.0",
+      "cudnn": 92400
+    },
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "host": "LAPTOP-16E1L092",
+    "started": "2026-12-10T22:18:53"
+  },
+  "training": {
+    "train_seconds": 46.25999970000339,
+    "epochs": 16,
+    "stopped": "early_stopping",
+    "best_epoch": 6,
+    "best_val_loss": 0.9469746351242065,
+    "train_images_seen": 10304,
+    "images_per_second": 222.74103041118792,
+    "energy_wh": 0.49301015279420984,
+    "mean_power_w": 33.40231578947368,
+    "energy_note": null
+  },
+  "val": {
+    "n": 1374,
+    "accuracy": 0.665938864628821,
+    "macro_f1": 0.6204611554897915,
+    "per_class_f1": [
+      0.5203252032520326,
+      0.7663551401869159,
+      0.5681293302540416,
+      0.3163841807909605,
+      0.7865961199294532,
+      0.7649769585253456
+    ],
+    "confusion": [
+      [
+        128,
+        9,
+        74,
+        23,
+        18,
+        49
+      ],
+      [
+        11,
+        164,
+        3,
+        12,
+        38,
+        3
+      ],
+      [
+        20,
+        3,
+        123,
+        5,
+        7,
+        25
+      ],
+      [
+        15,
+        10,
+        29,
+        28,
+        7,
+        13
+      ],
+      [
+        4,
+        9,
+        7,
+        2,
+        223,
+        6
+      ],
+      [
+        13,
+        2,
+        14,
+        5,
+        23,
+        249
+      ]
+    ],
+    "ece": 0.08901733240272627,
+    "nll": 0.9469747543334961,
+    "brier": 0.4570908933777493,
+    "roc_auc": 0.9092702576968138,
+    "temperature": 1.5001165292336005,
+    "ece_ts": 0.0424618403463905,
+    "nll_ts": 0.8893735408782959,
+    "brier_ts": 0.44422444806806244
+  },
+  "inference_ms_bs1_fp32": 7.376050001766998,
+  "finished": "2026-12-10T22:19:56"
+}

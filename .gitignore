@@ -24,3 +24,15 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+# Copyrighted papers and their extracted text (not for redistribution)
+references/pdfs/
+references/_pdf_extracts/
+top5_papers_lit_review/*.pdf
+
+# Office lock files
+~$*
+
+# Throwaway smoke-test outputs
+results/smoke/
+experiments/smoke/

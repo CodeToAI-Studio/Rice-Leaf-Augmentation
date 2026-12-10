@@ -25,7 +25,7 @@
 - [x] Created full project directory structure (`data/`, `src/`, `configs/`, etc.)
 - [x] Wrote `README.md` with five-sentence research summary
 - [x] Wrote frozen experiment specification in `configs/research_spec.md`
-- [x] Documented hypothesis, metrics, and AI-agent integrity rules
+- [x] Documented hypothesis, metrics, and automation integrity rules
 - [x] Identified terms still needing deeper study
 - [x] Locked official title and corrected dataset/hypothesis from full research brief
 
@@ -36,7 +36,7 @@
 - **Rice Leaf Disease (Kaggle)** is the primary dataset: small, balanced, agricultural, under-studied for this RQ.
 - **MobileNetV3-Large** is the fixed model (~5.4M params, Colab Free compatible).
 - The **hypothesis** is: basic ≥ advanced under limited data (10–50%), with lower computational cost.
-- `research_spec.md` is the **contract** for any AI agent — it must not be changed to chase better numbers.
+- `research_spec.md` is the **contract** for any automation — it must not be changed to chase better numbers.
 
 ### What remains unclear
 
@@ -46,7 +46,7 @@
 - Inference-time device must be identical across all 36 runs (Colab T4 class).
 - Exact per-class counts after 80/10/10 on Rice Leaf Disease — inspect after download.
 
-### Possible AI-agent errors
+### Possible automation errors
 
 | Risk | Why it matters | What I personally verify |
 |------|----------------|--------------------------|
@@ -91,4 +91,223 @@ Small labeled datasets are common in agriculture, and recent surveys show augmen
 
 ### Next task
 
-**Day 2:** Find 2–3 recent research papers on rice leaf disease classification (preferably using transfer learning or data augmentation), save them in Zotero, and analyze their structure (abstract, methods, results, limitations).
+**Day 2** (see [`ROADMAP.md`](../ROADMAP.md) Resume Tracker):
+
+1. Catch up unfinished Day 1 tools if needed (Zotero / Overleaf / GitHub / PyTorch install).
+2. Hour 1: Read 5 survey papers (abstract + conclusion); annotate Problem / Method / Results / Gap in Zotero.
+3. Continue Day 2 hours: `literature_summary.md`, finish PyTorch blitz, start CIFAR-10, 300-word Related Work draft.
+
+Full 60-day plan lives in `ROADMAP.md` (Sep 16 → Nov 15, 2026). Frozen experiment rules remain in `configs/research_spec.md`.
+
+---
+
+## 2026-09-18 — Day 2 literature search (partial)
+
+### Completed
+
+- Opened Chrome → Google Scholar (survey / MixUp-CutMix / rice queries)
+- Curated Top-10 closest papers + gap verdict → `references/literature_shortlist_day2.md`
+- Downloaded open PDFs → `references/pdfs/` (RandMSAugment, Coffee leaf DA, Geiping ICLR, Less-Is-More, surveys, MixUp/CutMix/AutoAugment)
+
+### Gap conclusion
+
+Topic is a **real design gap**: no controlled none/basic/advanced × 10–100% on rice + MobileNetV3-Large with cost tradeoff. Closest “almost” paper: Haikal et al. 2024 (rice + MobileNetV3 + MixUp/CutMix, full data).
+
+### Next
+
+1. Import shortlist into Zotero and annotate
+2. Write `literature_summary.md`
+3. Continue Day 2 Hours 3–5 (PyTorch + 300-word Related Work)
+
+---
+
+## 2026-09-18 � Day 2 progress reconciliation
+
+### Completed locally (previously unrecorded in the roadmap)
+
+- Created 14 structured per-paper notes in `references/notes/`, each covering Problem, Method, Results/Findings, and Gap/limitation.
+- Built `references/literature_database.md` with 14 evidence-tracked entries.
+- Wrote `references/literature_summary.md` (213-word working synthesis) and `references/research_gap_analysis.md` (255-word evidence/gap analysis).
+- Audited the accessible corpus: 12 local project PDFs, 2 Zotero-attached PDFs, and 14 accessible full-text records; duplicate audit found no exact duplicate files.
+- Established and documented at least three supportable gaps: no exact rice/MobileNetV3-Large 3�4 comparison, no jointly evidenced multi-metric/three-seed grid, and no direct basic-versus-advanced cost comparison in the accessible corpus.
+
+### Still incomplete (not marked done)
+
+- Import/link local core papers into Zotero and add annotations/tags there.
+- Expand the literature-summary draft to the planned one-page deliverable.
+- Install/repair a working Python/PyTorch environment; the `py` launcher currently points to a missing Python 3.14 executable.
+- Complete the PyTorch exercises and write the 300-word Related Work paper draft.
+
+### Follow-up completion
+
+- Expanded `references/literature_summary.md` into a one-page synthesis covering augmentation families, limited-data evidence, agricultural relevance, the scoped research gap, and the frozen evaluation protocol.
+
+## 2026-09-18 — Day 2 Zotero Automation (BibTeX)
+
+### Completed
+
+- Generated `references/research_project.bib` via Python script.
+- Metadata for all 12 core papers (DOIs, authors, titles, years) compiled from local notes.
+- Linked local PDFs using absolute paths in the `file` field.
+- Integrated per-paper annotations (Problem/Method/Gap) into the BibTeX `note` field.
+- Updated `ROADMAP.md` Resume Tracker.
+
+### Manual Step Required (for User)
+
+To complete the Zotero import:
+1. Open Zotero.
+2. Go to **File > Import...**.
+3. Select **"A file (BibTeX, RIS, Zotero RDF, etc.)"**.
+4. Choose `C:\Users\kesha\research-project\references\research_project.bib`.
+5. Ensure **"Copy files to the Zotero storage folder"** is checked (or uncheck to keep them linked to the `references/pdfs` folder).
+
+This will batch-import all metadata, link the PDFs, and preserve the "Problem/Method/Gap" annotations in the item notes.
+
+## 2026-09-18 — Day 2 PyTorch & Writing Completion
+
+### Completed
+
+- **Environment:** Verified Python 3.13.15 with PyTorch 2.14.0.
+- **PyTorch Blitz:** Executed `notebooks/pytorch_blitz.py`. Confirmed tensor creation, GPU (CPU fallback), and Autograd functionality.
+- **CIFAR-10 Tutorial:** Executed `notebooks/cifar10_tutorial.py`. Downloaded dataset and trained a simple CNN for 2 epochs (achieved 54% test accuracy).
+- **Writing:** Completed 320-word Related Work draft in `paper/related_work_draft.md`.
+
+### Next Task (Day 3)
+
+1. Hour 1: Search `"MixUp CutMix AutoAugment comparative study 2025"`; save 5 core papers.
+2. Hour 2: Annotate papers in literature DB / Zotero.
+3. Hour 3: Continue CIFAR-10 tutorial to 10 epochs.
+4. Hour 4: Write 400 words on Basic vs. Advanced augmentation.
+
+
+
+## 2026-12-08 — Literature review + protocol change (spec v0.3)
+
+### Completed
+
+- **Literature review:** Reviewed the local corpus, the Zotero library (9 previously unread PDFs extracted to `references/_pdf_extracts/Zotero_*.txt`) and new OpenAlex/Semantic Scholar searches. Google Scholar blocked automated access. Output: `references/literature_review_top5.md`, with a corpus map, synthesis, gaps and a top-5 reading list (Abiyyu & Rahardi 2026; Haikal et al. 2024; Ravindran & Tomasi 2023; Geiping et al. 2023; Balestriero et al. 2022).
+- **Decision:** Split the single advanced arm into a **policy** arm (AutoAugment, ImageNet policy) and a **mixed-sample** arm (MixUp α=0.2 / CutMix α=1.0, 50/50 per batch). Runs 36 → 48. Added H2 (policy beats mixed-sample at 10%, gap shrinks or reverses by 100%), four planned contrasts with Holm correction, and required per-class F1 and confusion matrices.
+- **Why:** The bundled arm could not attribute effects. RandMSAugment (Fig. 1) shows policy and mixing methods rank differently at low vs high data. The decision was made before any data download or training, so it is a protocol revision, not a post-hoc change.
+- **Updated:** `configs/research_spec.md` (v0.3, §15 change log), `README.md`, `ROADMAP.md` (run counts and Days 13–20), `day1_research_understanding.md` (superseded note).
+
+### Still open before locking
+
+1. Confirm the policy and mixed-sample defaults (spec §6.3–6.4) and set the numeric "comparable" margin for H1.
+2. Fine-tuning schedule (spec §13 item 5): Abiyyu & Rahardi used 1e-4 → 1e-5 staged fine-tuning on the same data; the spec says Adam 1e-3.
+3. Get the Haikal et al. 2024 full text (SSRN preprint 10.2139/ssrn.4705403 or university access).
+
+### Follow-up (same day): consistency pass
+
+- Saved the top-5 PDFs to `top5_papers_lit_review/` (4 of 5; Haikal needs manual download).
+- Updated the remaining v0.3 references: ROADMAP Resume Tracker, Day 3 hours (1, 2, 5 marked done), "3×4" → "4×4" on Days 15 and 24; README status and reading pointer; related-work draft (four conditions); notes on `day1_research_understanding.md`, `literature_summary.md`, `research_gap_analysis.md` saying they predate v0.3.
+- Left as historical: DAY1_DONE.md, per-paper notes, shortlist, database, older gap analysis. Study title unchanged (decide whether to rename).
+
+### New roadmap (v2)
+
+- Replaced the September roadmap (archived at `logs/archive/ROADMAP_2026-09_original.md`) with a 6-week plan from 2026-12-08: protocol lock Sat Dec 13 (M1), pipeline verified Sun Dec 20 (M2), 48 runs Mon Dec 28 (M3), analysis Mon Jan 4 (M4), full draft Mon Jan 11 (M5), supervisor Thu Jan 14 (M6), submission by Sun Jan 31 (M7).
+- Assumes 4–5 h/day and no hard deadline before Jan 31; adjust if the real deadline differs.
+- Next action: Wed Dec 9, read papers #1 and #3 and download #2.
+
+### Roadmap v3: deadline moved to Thu 2026-12-31
+
+- The deadline is now Thu Dec 31 (23 days). ROADMAP.md was rewritten as v3, replacing v2 (Jan 31). Milestones: protocol lock Thu Dec 10, pipeline Sun Dec 13, 48 runs Tue Dec 15, analysis and Results Fri Dec 18, full draft Mon Dec 21, supervisor Tue Dec 22 (comments by Sun Dec 27), submit Thu Dec 31.
+- Cuts: targeted reading only, external test dropped, related work adapted from the review, slides after submission, Methods written while runs train.
+- Load: about 6–7 h/day on Dec 9–23.
+
+### Roadmap v4: nothing cut, work split, additions
+
+- v3's cuts are reverted (external test, full reading, related work, slides all back). Deadline still Thu Dec 31.
+- Work split: the human does reading, decisions, downloads that need logins, the biology check, interpretation, own writing (Discussion, Limitations, Conclusion, Abstract), supervisor contact and submission. Claude does audits, code, runs, statistics, figures, mechanical drafts, consistency checks and reproducibility.
+- Environment checked: RTX 3050 6 GB laptop GPU, PyTorch 2.14 + CUDA 13.0 working. All runs will be local, on one fixed GPU.
+- Proposed additions (decide items 1–4 at the lock on Dec 10): 5 seeds (80 runs), external test, corruption robustness, calibration (ECE); plus pre-registration tag, energy logging, search log, leakage tests, exchange rates, Grad-CAM illustration.
+- Milestones: M1 Dec 10, M2 Dec 11, M3 Dec 13, M4 Dec 15, M5 Dec 19, M6 Dec 21, M7 Dec 31.
+
+### Roadmap v5: aiming for peer-reviewed publication
+
+- Goal widened: besides the university submission (Dec 31), the paper targets a peer-reviewed venue (IEEE / Elsevier / Frontiers level), submission around Fri Jan 8, 2027, with an arXiv preprint.
+- Publication additions: a second rice dataset (11) and a second architecture, EfficientNet-B0 (12), both decided at the lock; venue chosen on Dec 10 and the paper written in its template; public code + Zenodo DOI; arXiv; dataset licence checks. With 5 seeds plus 11 and 12, the plan is 240 runs (~10–16 GPU h), Dec 12–14.
+- Re-timed milestones: M1 Dec 10 (with venue), M2 Dec 11, M3 Dec 14, M4 Dec 16, M5 Dec 20, M6 Dec 21, M7 Dec 31 (university), M8 Jan 8 (journal + arXiv).
+- Human tasks added: supervisor co-authorship and venue preference (Dec 9), venue pick (Dec 10), arXiv account (Dec 22), author approval, cover letter and submission (Jan).
+- AI policy: IEEE, Elsevier and Frontiers forbid AI authorship and require disclosure of AI-assisted writing. Check the chosen venue's exact policy.
+
+### Dec 9 tasks done early (Claude, 2026-12-08)
+
+- Environment: `imagehash` 4.3.2 installed. RTX 3050 6 GB, PyTorch 2.14 + CUDA working; TensorFlow, timm and Kaggle CLI not installed (not needed if PyTorch is chosen).
+- Search log + forward-citation check: `references/search_log_2026-12-08.md`. 15 OpenAlex queries; Haikal (26 citing works) and Abiyyu (6) forward citations. No controlled augmentation × training-data-amount study was found; the scoped novelty claim holds. Google Scholar blocked automated access: repeat the key queries by hand before submission. New related papers: Ramadan 2024 (wheat, IEEE Access), an EfficientNetV2B3 rice augmentation study (2025), and Villamar-Barros 2026 (maize, AgriEngineering), a five-seed multi-source benchmark with external cohorts, methodologically very close to ours.
+- Dataset candidates: `references/dataset_candidates.md`. Six Mendeley datasets, all CC BY 4.0 (checked via the Mendeley API). Proposed second dataset: RiceLeafDiseaseBD (9,769 field images, collected 2025). Proposed external test: field images from RiceLeafBD + RiceLeafDisease-BD5 + Dhan-Shomadhan, covering all 6 classes. Concern: the Kaggle primary dataset has an unknown licence and was "collected via the internet", so a perceptual-hash overlap check against each candidate is required before calling any of them independent.
+- Venue shortlist: `paper/venue_shortlist.md`, fees and speeds from publisher pages. Recommendation: Computers and Electronics in Agriculture via the no-fee subscription route; then Smart Agricultural Technology; IEEE Access (USD 2,160, binary review) if IEEE is preferred; AgriEngineering (CHF 1,800) as the cheaper open-access option.
+- Decision sheet: `configs/protocol_decisions.md`, recommendations for D1–D9 (including two new items: per-seed nested subsets and evaluation resizing) and additions A1–A4, A11, A12. Main proposed changes from spec v0.3: PyTorch instead of Keras; two-stage fine-tuning (1e-3 head, then 1e-4 for the last ~30% of blocks, up to 60 epochs, patience 10); group-aware split for near-duplicates; policy arm gets the same flips as basic; H1 non-inferiority margin of 2 macro-F1 points.
+- Still to do: data audit and overlap check (waiting on downloads). Decisions are due Thu Dec 10.
+
+### Downloads done (2026-12-08, evening)
+
+- All datasets are in `data/raw/`; details in `data/raw/DOWNLOADS.md`. Kaggle primary: 2,628 images (6 × 438), downloaded with `kagglehub` without a login. Mendeley: RiceLeafDiseaseBD (9,769), RiceLeafBD (1,560), RiceLeafDisease-BD5 (3,150), Dhan-Shomadhan (1,106). Every Mendeley archive matched its published SHA-256 hash.
+- RiceLeafDiseaseBD passes the single-label check (no image has boxes of two classes), so it stays the proposed second dataset.
+- Count mismatches to resolve in the audit: BD5 has 3,150 images but its page says 2,545; RiceLeafBD has 5 more BLB images than its page states.
+- Haikal et al. 2024: SSRN preprint (24 pp.) saved as `top5_papers_lit_review/2_...pdf`; all 5 top papers are now present. Cite the published Crop Protection version.
+- ORCID iD recorded in `paper/author_details.md` (no affiliation on the profile yet).
+- Next (Claude): data audit and cross-dataset pHash overlap check.
+
+### Data audit (2026-12-09)
+
+- Full report: `logs/data_audit_2026-12-09.md`; code `src/audit/`; outputs `results/audit/`, figures `figures/audit/`.
+- **Kaggle primary dataset: 47% copies.** About 1,382 distinct photos out of 2,628, mostly flipped or rotated copies used to pad every class to 438 (Leaf scald has only ~148 distinct photos). Kaggle's own validation folder has copies of 64% of its images in train. A random 80/10/10 split (the Abiyyu & Rahardi protocol) puts a copy of ~65% of test images into training, so their 95.8% is likely inflated.
+- No overlap between Kaggle and any Mendeley dataset (every hash match inspected was false). All 18,213 files decode.
+- pHash calibration by eye: d=0 always true, d=2 mostly, d=4 mixed, d=6 mostly false; all cross-class matches false. Rule adopted: link pairs within a class only, d≤2 for counting, d≤4 for split groups (linking at d≤6 chained 909 Kaggle images into one group).
+- RiceLeafBD provenance problem: its BLB and BS images look downloaded from Facebook (file names, no EXIF), while Healthy images are camera photos, so source and class are confounded. Proposed: use it for Healthy only and add Sethy 2020 for BLB/BS.
+- New decisions added to the sheet: D10 deduplicate Kaggle, D11 per-seed 70/15/15 group splits, D12 EXIF orientation, D13 external-test composition, D14 optional leaky-protocol replication (10 runs). For the user on Thu Dec 10.
+
+### Sethy 2020 added (2026-12-09)
+
+- Downloaded Sethy et al. 2020 (Mendeley 10.17632/fwcj7stb8r.2, CC BY 4.0, 179 MB, SHA-256 matches) into `data/raw/sethy2020/`, at the user's request, for decision D13.
+- 5,932 files but only ~366 distinct photos: the rest are augmented copies (verified by eye; file-name numbers are not photo IDs).
+- One genuine overlap: Kaggle `brown_spot (328).jpg` is a Sethy photo, which confirms the Kaggle set includes web-collected images. That group is excluded from the external test.
+- External test under D13: 2,401 distinct photos, all 6 classes, 5 sources (BLB 75, BS 149, H 970, LB 735, LS 74, NBS 398).
+
+### Title option (2026-12-10)
+
+- The author liked a candidate title: "How Much Does Data Augmentation Help with Limited Data? A Controlled Comparison of Basic, Policy-Based and Mixed-Sample Augmentation for Rice Leaf Disease Classification". Saved as the preferred option in the spec and decision sheet; not adopted until checked with the supervisor and the final results (decide by Dec 19).
+
+### Draft splits (2026-12-10)
+
+- Wrote `src/data/splits.py`: group-aware, class-stratified splits from the audit outputs (split unit = same-class pHash<=4 group), nested class-stratified training fractions per seed, and the D13 external test. Each output CSV has a JSON summary with counts and the SHA-256 of the audit files it was built from.
+- Drafts under the recommended D10/D11 settings (deduplicated Kaggle, 70/15/15, a new split per seed 42/123/456/789/2026): 1,382 photos; about 965 train / 208 val / 210 test per seed; ~99 training images at 10%. External test: 2,401 (same as the audit).
+- `tests/test_splits.py` (9 tests, all pass): counts match the audit; no group or same-class near-copy (d<=4) crosses splits; split sizes near the ratios; fractions nested and stratified; deterministic per seed; fixed-split mode keeps one test set; external set disjoint from Kaggle (bytes and d<=6) and follows the D13 rules; cross-class identical files excluded.
+- Drafts only: regenerate into `data/splits/` once the D10/D11 decisions are made (the script takes the ratios, dedup and per-seed choices as options).
+
+### Protocol decisions made (2026-12-10)
+
+- The author decided every item on `configs/protocol_decisions.md` in a multiple-choice session, all as recommended: D1–D14, A1 (5 seeds), A3 (corruptions), A4 (calibration with temperature scaling), A11 (RiceLeafDiseaseBD), A12 (EfficientNet-B0), D14 (10 leaky-protocol runs). Run budget: 250 runs.
+- Venue deferred: the author and supervisor will choose it after all experiments, based on the outcome. The draft is written venue-neutral until then.
+- Final splits written to `data/splits/`: `kaggle/` (1,382 photos, ~965/208/210 per seed), `riceleafdiseasebd/` (9,161 photos), `kaggle_leaky_d14/` (2,628 files, 2,100/264/264, the prior paper's protocol), `external/` (2,401). Added a `--leaky` option for D14. 11 tests pass.
+
+### Spec v1.0 LOCKED (2026-12-10) - milestone M1
+
+- Wrote `configs/research_spec.md` v1.0 from the decisions; v0.3 archived in `configs/archive/`. It fixes exact pipelines, models and weights, schedule, splits, run plan (250 runs), metrics, corruption severities, analysis plan and the H1/H2 tests, before any training.
+- Settings fixed while writing (not open choices in the sheet): MobileNetV3 weights IMAGENET1K_V2; unfrozen modules `features[11:]` (MobileNetV3) and `features[6:]` (EfficientNet-B0); run-order shuffle seed 20261210; corruption severities; inference timing at batch 1, fp32.
+- Noted: "last ~30% of blocks" unfreezes 94% (MobileNetV3) and 79% (EfficientNet-B0) of backbone parameters, because the late blocks are widest. Kept as decided; stated in the spec.
+- Corrected the A3 note: the AutoAugment ImageNet policy has no brightness operation, so brightness corruption is "seen" only for basic and mixed-sample.
+
+### Training code written (2026-12-10, evening)
+
+- `src/data/cache.py`: every image decoded once (EXIF orientation applied), resized whole to 256x256 and checked against its audit SHA-256. Caches: Kaggle 2,628, external 2,401, RiceLeafDiseaseBD 9,161 (`data/processed/cache/`, 2.8 GB).
+- `src/data/pipelines.py` (4 arms + evaluation transform), `src/models.py` (both models, two-stage freezing, BatchNorm frozen), `src/metrics.py` (macro-F1, AUC, per-class F1, ECE/NLL/Brier, temperature scaling, corruptions), `src/train.py` (one run: training with fp16, early stopping, best-val-loss checkpoint, wall-clock and NVML energy, inference time, test/external/corruption evaluation, config snapshot with code hash), `src/run_plan.py` (250-run plan, fixed order, runner that retries a failed run with the same seed and logs it).
+- Pilot splits for seed 7 created (`data/splits/pilot/`); pilot and smoke runs never evaluate test, external or corruption data. The test/external/corruption code was checked with an untrained model on validation images only.
+- Tests: 30 pass (11 splits, 19 pipeline). Smoke runs (1+1 epochs) pass for MobileNetV3/mixed/Kaggle, EfficientNet-B0/policy/Kaggle, MobileNetV3/basic/RiceLeafDiseaseBD.
+- Spec 1.0.1: run order puts the 64 cuttable runs last (before any run).
+- Rough timing from the smoke runs: ~2-3 s per epoch on Kaggle at 100%, ~10x that on RiceLeafDiseaseBD at 100%. The pilot measures it properly.
+
+### Biology-check figures, analysis script, paper skeleton (2026-12-10, late)
+
+- `figures/augmentation/aug_examples_{kaggle,riceleafdiseasebd}.png` (`src/figures/augmentation_examples.py`): one random training leaf per class under each arm. Observations in `logs/biology_check_2026-12-10.md`: basic keeps lesions everywhere; AutoAugment's ImageNet policy often inverts or solarizes colours; CutMix can paste over the lesion. Awaiting the author's sign-off.
+- `src/analysis/analyze.py`: the pre-registered analysis (16 paired contrasts with t-intervals, d_z, Holm; two-level bootstrap; H1 non-inferiority with δ = 2 and cost; H2; exchange rate; secondary tables; D14; completeness vs the run plan). Written before any result; tested on synthetic data with a known effect (`tests/test_analysis.py`). 34 tests pass in total.
+- `paper/draft/manuscript.md`: venue-neutral skeleton. Methods and data-audit sections drafted from spec v1.0; results are placeholders; list of references to add to the .bib.
+- Pilot so far (seed 7): Kaggle runs take 22-124 s of training; an identical rerun reproduced the same epochs and validation macro-F1; RiceLeafDiseaseBD at 100% takes ~15 s per epoch.
+
+### Pilot finished (2026-12-10 22:31)
+
+- 9/9 runs, no failures, all stopped early (16-38 epochs). Identical reruns are bit-exact (same logits). Worker count fixed at 2 (fastest; GPU-bound). Estimated total for 250 runs: ~13-15 h, no cut needed. Details: `logs/pilot_2026-12-10.md`.
+
+### Biology check signed off (2026-12-10)
+
+- The author kept all four augmentation arms as locked. Spec §5.5 records it; the colour changes (AutoAugment) and lesion covering (CutMix) will be reported with the example figures.
