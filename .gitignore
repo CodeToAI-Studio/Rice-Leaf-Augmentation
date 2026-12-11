@@ -1,5 +1,6 @@
 # Data (too large for git)
-data/raw/
+data/raw/*
+!data/raw/DOWNLOADS.md
 data/processed/
 
 # Model weights
