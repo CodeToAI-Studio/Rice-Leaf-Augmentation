@@ -1990,3 +1990,674 @@ mnv3_kaggle_policy_f025_s303: train 243 val 210 test 207
   ep  27 s2 train 0.0924 val 0.3275 acc 0.905 f1 0.905 0.4s
   ep  28 s2 train 0.0997 val 0.3059 acc 0.905 f1 0.908 0.4s
   ep  29 s2 train 0.1053 val 0.2944 acc 0.910 f1 0.912 0.4s
+mnv3_kaggle_policy_f025_s303: done in 32s, 29 epochs (early_stopping), best epoch 19, energy 0.2475290403825875 Wh, val macro-F1 0.919
+[62/80] ext mnv3_kaggle_policy_f100_s404 (attempt 1)
+mnv3_kaggle_policy_f100_s404: train 967 val 208 test 207
+  ep   1 s1 train 0.9718 val 0.4693 acc 0.861 f1 0.860 9.7s *
+  ep   2 s1 train 0.5446 val 0.3772 acc 0.889 f1 0.892 1.2s *
+  ep   3 s1 train 0.4633 val 0.3208 acc 0.904 f1 0.912 1.1s *
+  ep   4 s1 train 0.3861 val 0.2875 acc 0.880 f1 0.885 1.1s *
+  ep   5 s1 train 0.3779 val 0.2465 acc 0.923 f1 0.930 1.1s *
+  ep   6 s2 train 0.3963 val 0.2759 acc 0.913 f1 0.922 2.6s
+  ep   7 s2 train 0.2970 val 0.2004 acc 0.928 f1 0.934 1.3s *
+  ep   8 s2 train 0.2568 val 0.1379 acc 0.938 f1 0.943 1.2s *
+  ep   9 s2 train 0.2075 val 0.1771 acc 0.933 f1 0.939 1.4s
+  ep  10 s2 train 0.1814 val 0.1287 acc 0.957 f1 0.961 1.4s *
+  ep  11 s2 train 0.1901 val 0.1605 acc 0.938 f1 0.942 1.3s
+  ep  12 s2 train 0.1754 val 0.1210 acc 0.952 f1 0.957 1.2s *
+  ep  13 s2 train 0.1847 val 0.2174 acc 0.938 f1 0.945 1.3s
+  ep  14 s2 train 0.1487 val 0.1127 acc 0.966 f1 0.969 1.2s *
+  ep  15 s2 train 0.1507 val 0.0797 acc 0.971 f1 0.974 1.2s *
+  ep  16 s2 train 0.1215 val 0.1530 acc 0.952 f1 0.959 1.4s
+  ep  17 s2 train 0.1295 val 0.0755 acc 0.971 f1 0.974 1.3s *
+  ep  18 s2 train 0.1192 val 0.0681 acc 0.976 f1 0.979 1.3s *
+  ep  19 s2 train 0.1029 val 0.1244 acc 0.971 f1 0.974 1.3s
+  ep  20 s2 train 0.1009 val 0.0937 acc 0.952 f1 0.957 1.3s
+  ep  21 s2 train 0.1075 val 0.0779 acc 0.981 f1 0.983 1.3s
+  ep  22 s2 train 0.0945 val 0.0756 acc 0.981 f1 0.983 1.3s
+  ep  23 s2 train 0.0894 val 0.1441 acc 0.947 f1 0.952 1.3s
+  ep  24 s2 train 0.0783 val 0.0926 acc 0.971 f1 0.975 1.4s
+  ep  25 s2 train 0.0840 val 0.0945 acc 0.966 f1 0.969 1.3s
+  ep  26 s2 train 0.0541 val 0.0669 acc 0.971 f1 0.974 1.3s *
+  ep  27 s2 train 0.0614 val 0.0993 acc 0.976 f1 0.978 1.3s
+  ep  28 s2 train 0.0641 val 0.1757 acc 0.957 f1 0.961 1.2s
+  ep  29 s2 train 0.0851 val 0.1414 acc 0.957 f1 0.961 1.3s
+  ep  30 s2 train 0.0537 val 0.1458 acc 0.962 f1 0.966 1.3s
+  ep  31 s2 train 0.0464 val 0.0719 acc 0.976 f1 0.979 1.2s
+  ep  32 s2 train 0.0597 val 0.0799 acc 0.971 f1 0.974 1.4s
+  ep  33 s2 train 0.0556 val 0.0949 acc 0.976 f1 0.979 1.4s
+  ep  34 s2 train 0.0624 val 0.0794 acc 0.971 f1 0.974 1.3s
+  ep  35 s2 train 0.0563 val 0.0539 acc 0.981 f1 0.983 1.2s *
+  ep  36 s2 train 0.0581 val 0.1224 acc 0.966 f1 0.970 1.2s
+  ep  37 s2 train 0.0637 val 0.1075 acc 0.966 f1 0.971 1.2s
+  ep  38 s2 train 0.0570 val 0.1117 acc 0.966 f1 0.969 1.3s
+  ep  39 s2 train 0.0461 val 0.1176 acc 0.962 f1 0.967 1.3s
+  ep  40 s2 train 0.0483 val 0.0959 acc 0.966 f1 0.970 1.3s
+  ep  41 s2 train 0.0348 val 0.1121 acc 0.966 f1 0.970 1.3s
+  ep  42 s2 train 0.0404 val 0.0765 acc 0.976 f1 0.979 1.2s
+  ep  43 s2 train 0.0316 val 0.0865 acc 0.976 f1 0.979 1.2s
+  ep  44 s2 train 0.0356 val 0.0744 acc 0.976 f1 0.978 1.3s
+  ep  45 s2 train 0.0324 val 0.1066 acc 0.971 f1 0.974 1.3s
+mnv3_kaggle_policy_f100_s404: done in 81s, 45 epochs (early_stopping), best epoch 35, energy 1.0626738175205739 Wh, val macro-F1 0.983
+[63/80] ext mnv3_kaggle_policy_f025_s101 (attempt 1)
+mnv3_kaggle_policy_f025_s101: train 243 val 209 test 207
+  ep   1 s1 train 1.4691 val 0.9142 acc 0.780 f1 0.780 9.0s *
+  ep   2 s1 train 0.8641 val 0.6206 acc 0.789 f1 0.785 0.4s *
+  ep   3 s1 train 0.7150 val 0.4898 acc 0.852 f1 0.860 0.4s *
+  ep   4 s1 train 0.5779 val 0.4095 acc 0.856 f1 0.863 0.4s *
+  ep   5 s1 train 0.5042 val 0.3743 acc 0.876 f1 0.884 0.4s *
+  ep   6 s2 train 0.4635 val 0.3631 acc 0.856 f1 0.860 1.9s *
+  ep   7 s2 train 0.3928 val 0.3090 acc 0.909 f1 0.917 0.4s *
+  ep   8 s2 train 0.2756 val 0.2909 acc 0.900 f1 0.910 0.4s *
+  ep   9 s2 train 0.3015 val 0.3165 acc 0.880 f1 0.894 0.4s
+  ep  10 s2 train 0.2360 val 0.2794 acc 0.904 f1 0.913 0.4s *
+  ep  11 s2 train 0.2165 val 0.3696 acc 0.852 f1 0.875 0.4s
+  ep  12 s2 train 0.2237 val 0.2532 acc 0.904 f1 0.911 0.4s *
+  ep  13 s2 train 0.2348 val 0.2997 acc 0.861 f1 0.880 0.4s
+  ep  14 s2 train 0.1711 val 0.2254 acc 0.909 f1 0.914 0.4s *
+  ep  15 s2 train 0.1874 val 0.2360 acc 0.909 f1 0.920 0.4s
+  ep  16 s2 train 0.1286 val 0.2798 acc 0.904 f1 0.911 0.4s
+  ep  17 s2 train 0.1463 val 0.2470 acc 0.909 f1 0.918 0.4s
+  ep  18 s2 train 0.1186 val 0.2036 acc 0.919 f1 0.924 0.4s *
+  ep  19 s2 train 0.1204 val 0.1970 acc 0.923 f1 0.929 0.4s *
+  ep  20 s2 train 0.0832 val 0.2105 acc 0.919 f1 0.927 0.4s
+  ep  21 s2 train 0.0916 val 0.2619 acc 0.909 f1 0.917 0.4s
+  ep  22 s2 train 0.0835 val 0.2242 acc 0.909 f1 0.919 0.4s
+  ep  23 s2 train 0.0652 val 0.2533 acc 0.919 f1 0.921 0.4s
+  ep  24 s2 train 0.0743 val 0.2335 acc 0.909 f1 0.915 0.4s
+  ep  25 s2 train 0.0527 val 0.2368 acc 0.914 f1 0.925 0.4s
+  ep  26 s2 train 0.0378 val 0.2166 acc 0.919 f1 0.931 0.4s
+  ep  27 s2 train 0.0383 val 0.2265 acc 0.938 f1 0.945 0.4s
+  ep  28 s2 train 0.0537 val 0.2425 acc 0.914 f1 0.922 0.4s
+  ep  29 s2 train 0.0692 val 0.2509 acc 0.909 f1 0.917 0.4s
+mnv3_kaggle_policy_f025_s101: done in 30s, 29 epochs (early_stopping), best epoch 19, energy 0.2680187552516744 Wh, val macro-F1 0.929
+[64/80] ext mnv3_kaggle_mixed_f025_s303 (attempt 1)
+mnv3_kaggle_mixed_f025_s303: train 243 val 210 test 207
+  ep   1 s1 train 1.5347 val 0.9714 acc 0.681 f1 0.667 9.4s *
+  ep   2 s1 train 1.1906 val 0.6678 acc 0.771 f1 0.766 1.0s *
+  ep   3 s1 train 1.0002 val 0.5684 acc 0.810 f1 0.811 1.0s *
+  ep   4 s1 train 0.9149 val 0.4908 acc 0.810 f1 0.805 1.0s *
+  ep   5 s1 train 0.8911 val 0.5577 acc 0.762 f1 0.781 1.0s
+  ep   6 s2 train 0.8601 val 0.4645 acc 0.800 f1 0.792 2.1s *
+  ep   7 s2 train 0.6814 val 0.3966 acc 0.886 f1 0.886 1.0s *
+  ep   8 s2 train 0.6759 val 0.3540 acc 0.867 f1 0.861 1.0s *
+  ep   9 s2 train 0.8751 val 0.3300 acc 0.881 f1 0.879 1.0s *
+  ep  10 s2 train 0.6000 val 0.2590 acc 0.910 f1 0.904 1.0s *
+  ep  11 s2 train 0.5412 val 0.2742 acc 0.905 f1 0.900 1.1s
+  ep  12 s2 train 0.9255 val 0.2903 acc 0.924 f1 0.918 1.1s
+  ep  13 s2 train 0.6671 val 0.3210 acc 0.867 f1 0.857 1.0s
+  ep  14 s2 train 0.8062 val 0.2688 acc 0.929 f1 0.922 1.0s
+  ep  15 s2 train 0.7450 val 0.2675 acc 0.919 f1 0.912 1.0s
+  ep  16 s2 train 0.5509 val 0.2554 acc 0.914 f1 0.910 1.0s *
+  ep  17 s2 train 0.8670 val 0.2744 acc 0.924 f1 0.919 1.1s
+  ep  18 s2 train 0.5169 val 0.2336 acc 0.929 f1 0.923 1.1s *
+  ep  19 s2 train 0.6020 val 0.2362 acc 0.929 f1 0.923 1.1s
+  ep  20 s2 train 0.5367 val 0.2094 acc 0.938 f1 0.934 1.1s *
+  ep  21 s2 train 0.6041 val 0.2095 acc 0.943 f1 0.938 1.1s
+  ep  22 s2 train 0.6949 val 0.2297 acc 0.929 f1 0.926 1.1s
+  ep  23 s2 train 0.4702 val 0.2124 acc 0.933 f1 0.929 1.1s
+  ep  24 s2 train 0.6643 val 0.2405 acc 0.905 f1 0.901 1.1s
+  ep  25 s2 train 0.6883 val 0.2423 acc 0.929 f1 0.923 1.1s
+  ep  26 s2 train 0.4029 val 0.2169 acc 0.929 f1 0.929 1.1s
+  ep  27 s2 train 0.6229 val 0.2137 acc 0.938 f1 0.938 1.1s
+  ep  28 s2 train 0.8438 val 0.2306 acc 0.938 f1 0.938 1.1s
+  ep  29 s2 train 0.6349 val 0.2669 acc 0.905 f1 0.901 1.1s
+  ep  30 s2 train 0.5486 val 0.2094 acc 0.938 f1 0.937 1.3s *
+  ep  31 s2 train 0.3534 val 0.2167 acc 0.938 f1 0.935 1.1s
+  ep  32 s2 train 0.4791 val 0.1865 acc 0.938 f1 0.938 1.0s *
+  ep  33 s2 train 0.6153 val 0.2116 acc 0.924 f1 0.923 1.1s
+  ep  34 s2 train 0.5523 val 0.2061 acc 0.938 f1 0.936 1.7s
+  ep  35 s2 train 0.9254 val 0.2396 acc 0.919 f1 0.920 1.5s
+  ep  36 s2 train 0.5505 val 0.2408 acc 0.924 f1 0.920 1.2s
+  ep  37 s2 train 0.6697 val 0.1982 acc 0.933 f1 0.931 1.1s
+  ep  38 s2 train 0.6798 val 0.2024 acc 0.938 f1 0.935 1.1s
+  ep  39 s2 train 0.4713 val 0.2024 acc 0.943 f1 0.939 1.2s
+  ep  40 s2 train 0.5661 val 0.1923 acc 0.929 f1 0.928 1.1s
+  ep  41 s2 train 0.5956 val 0.1949 acc 0.948 f1 0.943 1.2s
+  ep  42 s2 train 0.6907 val 0.2096 acc 0.929 f1 0.926 1.1s
+mnv3_kaggle_mixed_f025_s303: done in 68s, 42 epochs (early_stopping), best epoch 32, energy 0.47490633917584557 Wh, val macro-F1 0.938
+[65/80] ext mnv3_kaggle_mixed_f100_s404 (attempt 1)
+mnv3_kaggle_mixed_f100_s404: train 967 val 208 test 207
+  ep   1 s1 train 1.1838 val 0.5009 acc 0.851 f1 0.858 19.9s *
+  ep   2 s1 train 0.8908 val 0.4011 acc 0.894 f1 0.901 6.2s *
+  ep   3 s1 train 0.8032 val 0.3728 acc 0.885 f1 0.890 6.3s *
+  ep   4 s1 train 0.7392 val 0.3361 acc 0.904 f1 0.903 6.6s *
+  ep   5 s1 train 0.8083 val 0.3406 acc 0.909 f1 0.914 6.1s
+  ep   6 s2 train 0.8116 val 0.2851 acc 0.918 f1 0.924 5.2s *
+  ep   7 s2 train 0.6031 val 0.2085 acc 0.938 f1 0.942 4.0s *
+  ep   8 s2 train 0.6093 val 0.1675 acc 0.952 f1 0.954 4.5s *
+  ep   9 s2 train 0.6462 val 0.2127 acc 0.952 f1 0.957 4.2s
+  ep  10 s2 train 0.7128 val 0.1770 acc 0.957 f1 0.959 5.8s
+  ep  11 s2 train 0.6994 val 0.1912 acc 0.942 f1 0.948 6.7s
+  ep  12 s2 train 0.6360 val 0.1694 acc 0.952 f1 0.956 6.0s
+  ep  13 s2 train 0.6474 val 0.1340 acc 0.957 f1 0.959 6.6s *
+  ep  14 s2 train 0.5587 val 0.1526 acc 0.952 f1 0.956 5.8s
+  ep  15 s2 train 0.6141 val 0.1373 acc 0.971 f1 0.975 5.6s
+  ep  16 s2 train 0.6145 val 0.1461 acc 0.947 f1 0.953 6.1s
+  ep  17 s2 train 0.5745 val 0.1283 acc 0.966 f1 0.968 5.8s *
+  ep  18 s2 train 0.5643 val 0.1067 acc 0.962 f1 0.966 6.0s *
+  ep  19 s2 train 0.5078 val 0.1129 acc 0.971 f1 0.975 5.8s
+  ep  20 s2 train 0.5837 val 0.0930 acc 0.986 f1 0.987 5.8s *
+  ep  21 s2 train 0.6157 val 0.1014 acc 0.971 f1 0.975 6.1s
+  ep  22 s2 train 0.5761 val 0.1102 acc 0.976 f1 0.979 6.0s
+  ep  23 s2 train 0.5854 val 0.1243 acc 0.966 f1 0.970 6.3s
+  ep  24 s2 train 0.6002 val 0.1085 acc 0.971 f1 0.976 6.0s
+  ep  25 s2 train 0.5271 val 0.0947 acc 0.981 f1 0.982 6.1s
+  ep  26 s2 train 0.4536 val 0.0811 acc 0.981 f1 0.983 6.1s *
+  ep  27 s2 train 0.5044 val 0.0984 acc 0.976 f1 0.979 6.4s
+  ep  28 s2 train 0.4404 val 0.0846 acc 0.981 f1 0.982 6.1s
+  ep  29 s2 train 0.6070 val 0.0946 acc 0.981 f1 0.984 5.6s
+  ep  30 s2 train 0.5573 val 0.0823 acc 0.986 f1 0.987 5.8s
+  ep  31 s2 train 0.5052 val 0.0751 acc 0.981 f1 0.983 6.0s *
+  ep  32 s2 train 0.5766 val 0.0811 acc 0.981 f1 0.983 6.8s
+  ep  33 s2 train 0.5102 val 0.0792 acc 0.981 f1 0.984 6.0s
+  ep  34 s2 train 0.5704 val 0.0714 acc 0.990 f1 0.992 5.8s *
+  ep  35 s2 train 0.4481 val 0.0780 acc 0.981 f1 0.984 6.0s
+  ep  36 s2 train 0.4454 val 0.0704 acc 0.981 f1 0.984 6.6s *
+  ep  37 s2 train 0.4429 val 0.0817 acc 0.981 f1 0.983 6.4s
+  ep  38 s2 train 0.4248 val 0.0789 acc 0.986 f1 0.987 6.3s
+  ep  39 s2 train 0.4718 val 0.0723 acc 0.986 f1 0.987 5.7s
+  ep  40 s2 train 0.4757 val 0.0804 acc 0.986 f1 0.987 6.1s
+  ep  41 s2 train 0.4604 val 0.0778 acc 0.986 f1 0.987 6.5s
+  ep  42 s2 train 0.4905 val 0.0747 acc 0.986 f1 0.987 6.4s
+  ep  43 s2 train 0.4949 val 0.0780 acc 0.986 f1 0.987 6.0s
+  ep  44 s2 train 0.4799 val 0.0793 acc 0.981 f1 0.983 5.6s
+  ep  45 s2 train 0.4871 val 0.0794 acc 0.986 f1 0.987 4.0s
+  ep  46 s2 train 0.4791 val 0.0745 acc 0.986 f1 0.987 3.7s
+mnv3_kaggle_mixed_f100_s404: done in 305s, 46 epochs (early_stopping), best epoch 36, energy 1.0762435336588054 Wh, val macro-F1 0.984
+[66/80] ext mnv3_kaggle_mixed_f050_s505 (attempt 1)
+mnv3_kaggle_mixed_f050_s505: train 483 val 207 test 209
+  ep   1 s1 train 1.3753 val 0.6927 acc 0.783 f1 0.783 10.5s *
+  ep   2 s1 train 0.9316 val 0.5933 acc 0.783 f1 0.779 1.9s *
+  ep   3 s1 train 0.8766 val 0.5050 acc 0.831 f1 0.831 1.9s *
+  ep   4 s1 train 0.9053 val 0.4464 acc 0.845 f1 0.853 2.0s *
+  ep   5 s1 train 0.9674 val 0.4665 acc 0.826 f1 0.828 1.9s
+  ep   6 s2 train 0.8715 val 0.4998 acc 0.797 f1 0.799 3.1s
+  ep   7 s2 train 0.7766 val 0.3797 acc 0.870 f1 0.876 2.0s *
+  ep   8 s2 train 0.7336 val 0.3626 acc 0.874 f1 0.873 2.0s *
+  ep   9 s2 train 0.8994 val 0.4288 acc 0.845 f1 0.847 2.0s
+  ep  10 s2 train 0.4106 val 0.2401 acc 0.918 f1 0.916 2.0s *
+  ep  11 s2 train 0.6845 val 0.2996 acc 0.894 f1 0.888 2.1s
+  ep  12 s2 train 0.6297 val 0.2614 acc 0.908 f1 0.910 1.9s
+  ep  13 s2 train 0.6539 val 0.2773 acc 0.918 f1 0.917 1.9s
+  ep  14 s2 train 0.4936 val 0.2267 acc 0.923 f1 0.917 1.9s *
+  ep  15 s2 train 0.5047 val 0.2711 acc 0.913 f1 0.905 2.1s
+  ep  16 s2 train 0.7428 val 0.2438 acc 0.932 f1 0.925 2.0s
+  ep  17 s2 train 0.6154 val 0.2799 acc 0.903 f1 0.898 1.9s
+  ep  18 s2 train 0.7043 val 0.2494 acc 0.942 f1 0.936 1.9s
+  ep  19 s2 train 0.4913 val 0.2419 acc 0.923 f1 0.917 1.9s
+  ep  20 s2 train 0.7666 val 0.2937 acc 0.908 f1 0.908 1.9s
+  ep  21 s2 train 0.5855 val 0.2787 acc 0.874 f1 0.868 2.0s
+  ep  22 s2 train 0.5578 val 0.2320 acc 0.918 f1 0.917 1.9s
+  ep  23 s2 train 0.5523 val 0.2799 acc 0.894 f1 0.895 1.9s
+  ep  24 s2 train 0.4696 val 0.2190 acc 0.932 f1 0.930 2.5s *
+  ep  25 s2 train 0.5493 val 0.2190 acc 0.932 f1 0.927 2.0s *
+  ep  26 s2 train 0.5291 val 0.2404 acc 0.923 f1 0.919 2.4s
+  ep  27 s2 train 0.5674 val 0.2152 acc 0.908 f1 0.906 2.1s *
+  ep  28 s2 train 0.4697 val 0.2371 acc 0.899 f1 0.897 2.0s
+  ep  29 s2 train 0.4405 val 0.2326 acc 0.913 f1 0.908 2.3s
+  ep  30 s2 train 0.5620 val 0.2417 acc 0.913 f1 0.911 2.0s
+  ep  31 s2 train 0.4602 val 0.2283 acc 0.899 f1 0.898 2.0s
+  ep  32 s2 train 0.3587 val 0.2217 acc 0.908 f1 0.902 1.9s
+  ep  33 s2 train 0.5959 val 0.2543 acc 0.889 f1 0.885 1.9s
+  ep  34 s2 train 0.5966 val 0.2177 acc 0.918 f1 0.916 2.0s
+  ep  35 s2 train 0.4535 val 0.2221 acc 0.928 f1 0.922 1.9s
+  ep  36 s2 train 0.4759 val 0.2094 acc 0.928 f1 0.923 2.0s *
+  ep  37 s2 train 0.4237 val 0.1866 acc 0.923 f1 0.920 2.0s *
+  ep  38 s2 train 0.6294 val 0.2064 acc 0.928 f1 0.929 1.9s
+  ep  39 s2 train 0.4938 val 0.1948 acc 0.928 f1 0.923 2.0s
+  ep  40 s2 train 0.5730 val 0.1950 acc 0.918 f1 0.913 1.9s
+  ep  41 s2 train 0.6395 val 0.1965 acc 0.932 f1 0.927 1.9s
+  ep  42 s2 train 0.5195 val 0.1911 acc 0.928 f1 0.923 1.9s
+  ep  43 s2 train 0.6185 val 0.1992 acc 0.928 f1 0.925 1.9s
+  ep  44 s2 train 0.5591 val 0.2068 acc 0.928 f1 0.921 1.9s
+  ep  45 s2 train 0.5155 val 0.2007 acc 0.913 f1 0.908 1.9s
+  ep  46 s2 train 0.5580 val 0.2004 acc 0.918 f1 0.915 1.9s
+  ep  47 s2 train 0.4404 val 0.1804 acc 0.932 f1 0.934 2.0s *
+  ep  48 s2 train 0.5812 val 0.2047 acc 0.918 f1 0.911 1.9s
+  ep  49 s2 train 0.3820 val 0.2212 acc 0.913 f1 0.909 1.9s
+  ep  50 s2 train 0.5794 val 0.2202 acc 0.928 f1 0.921 2.0s
+  ep  51 s2 train 0.5235 val 0.2076 acc 0.913 f1 0.909 1.9s
+  ep  52 s2 train 0.3471 val 0.2025 acc 0.928 f1 0.924 1.9s
+  ep  53 s2 train 0.3803 val 0.1857 acc 0.923 f1 0.921 2.0s
+  ep  54 s2 train 0.4414 val 0.1888 acc 0.928 f1 0.924 1.9s
+  ep  55 s2 train 0.3052 val 0.1936 acc 0.932 f1 0.931 2.0s
+  ep  56 s2 train 0.4872 val 0.1944 acc 0.923 f1 0.918 2.0s
+  ep  57 s2 train 0.5672 val 0.1969 acc 0.928 f1 0.925 2.0s
+mnv3_kaggle_mixed_f050_s505: done in 139s, 57 epochs (early_stopping), best epoch 47, energy 0.834028426214904 Wh, val macro-F1 0.934
+[67/80] ext mnv3_kaggle_policy_f100_s303 (attempt 1)
+mnv3_kaggle_policy_f100_s303: train 965 val 210 test 207
+  ep   1 s1 train 0.9713 val 0.5044 acc 0.833 f1 0.831 9.7s *
+  ep   2 s1 train 0.5353 val 0.3321 acc 0.905 f1 0.904 1.2s *
+  ep   3 s1 train 0.4691 val 0.3160 acc 0.886 f1 0.879 1.2s *
+  ep   4 s1 train 0.4094 val 0.2559 acc 0.890 f1 0.894 1.5s *
+  ep   5 s1 train 0.3849 val 0.2444 acc 0.924 f1 0.927 1.3s *
+  ep   6 s2 train 0.3908 val 0.1920 acc 0.933 f1 0.935 3.1s *
+  ep   7 s2 train 0.3467 val 0.1569 acc 0.952 f1 0.960 1.3s *
+  ep   8 s2 train 0.2908 val 0.1196 acc 0.957 f1 0.961 1.3s *
+  ep   9 s2 train 0.2211 val 0.1314 acc 0.948 f1 0.946 1.4s
+  ep  10 s2 train 0.2456 val 0.1339 acc 0.957 f1 0.958 1.4s
+  ep  11 s2 train 0.1884 val 0.1198 acc 0.957 f1 0.959 1.3s
+  ep  12 s2 train 0.1613 val 0.1427 acc 0.938 f1 0.943 1.2s
+  ep  13 s2 train 0.2025 val 0.0689 acc 0.976 f1 0.979 1.2s *
+  ep  14 s2 train 0.1823 val 0.0885 acc 0.967 f1 0.969 1.2s
+  ep  15 s2 train 0.1348 val 0.0679 acc 0.967 f1 0.970 1.2s *
+  ep  16 s2 train 0.1250 val 0.0745 acc 0.976 f1 0.979 1.2s
+  ep  17 s2 train 0.1239 val 0.0787 acc 0.976 f1 0.979 1.3s
+  ep  18 s2 train 0.1306 val 0.0720 acc 0.971 f1 0.972 1.3s
+  ep  19 s2 train 0.1216 val 0.0882 acc 0.976 f1 0.979 1.2s
+  ep  20 s2 train 0.1442 val 0.1369 acc 0.943 f1 0.946 1.2s
+  ep  21 s2 train 0.1511 val 0.0853 acc 0.981 f1 0.982 1.2s
+  ep  22 s2 train 0.1459 val 0.1306 acc 0.962 f1 0.961 1.2s
+  ep  23 s2 train 0.1024 val 0.1164 acc 0.962 f1 0.963 1.3s
+  ep  24 s2 train 0.1013 val 0.0975 acc 0.971 f1 0.973 1.3s
+  ep  25 s2 train 0.0745 val 0.0860 acc 0.967 f1 0.970 1.2s
+mnv3_kaggle_policy_f100_s303: done in 50s, 25 epochs (early_stopping), best epoch 15, energy 0.5725606098828152 Wh, val macro-F1 0.970
+[68/80] ext mnv3_kaggle_basic_f100_s505 (attempt 1)
+mnv3_kaggle_basic_f100_s505: train 966 val 207 test 209
+  ep   1 s1 train 0.8802 val 0.4973 acc 0.802 f1 0.802 12.7s *
+  ep   2 s1 train 0.4111 val 0.4574 acc 0.807 f1 0.803 3.9s *
+  ep   3 s1 train 0.3064 val 0.3780 acc 0.855 f1 0.871 4.1s *
+  ep   4 s1 train 0.2781 val 0.3232 acc 0.894 f1 0.902 3.8s *
+  ep   5 s1 train 0.2310 val 0.2781 acc 0.894 f1 0.899 3.9s *
+  ep   6 s2 train 0.3200 val 0.2719 acc 0.932 f1 0.941 6.1s *
+  ep   7 s2 train 0.1826 val 0.2172 acc 0.932 f1 0.935 3.9s *
+  ep   8 s2 train 0.0998 val 0.1737 acc 0.947 f1 0.948 3.9s *
+  ep   9 s2 train 0.1291 val 0.2778 acc 0.942 f1 0.949 4.0s
+  ep  10 s2 train 0.0957 val 0.2187 acc 0.932 f1 0.935 4.2s
+  ep  11 s2 train 0.0716 val 0.1615 acc 0.937 f1 0.940 4.6s *
+  ep  12 s2 train 0.0598 val 0.1944 acc 0.937 f1 0.942 3.8s
+  ep  13 s2 train 0.0730 val 0.2292 acc 0.932 f1 0.934 3.8s
+  ep  14 s2 train 0.0502 val 0.1816 acc 0.942 f1 0.944 3.9s
+  ep  15 s2 train 0.0603 val 0.1428 acc 0.971 f1 0.974 4.4s *
+  ep  16 s2 train 0.0739 val 0.1798 acc 0.937 f1 0.943 3.9s
+  ep  17 s2 train 0.0536 val 0.1609 acc 0.957 f1 0.960 3.8s
+  ep  18 s2 train 0.0316 val 0.1242 acc 0.971 f1 0.973 4.3s *
+  ep  19 s2 train 0.0304 val 0.3048 acc 0.918 f1 0.920 3.9s
+  ep  20 s2 train 0.0331 val 0.1770 acc 0.952 f1 0.953 4.0s
+  ep  21 s2 train 0.0245 val 0.1494 acc 0.971 f1 0.975 3.9s
+  ep  22 s2 train 0.0359 val 0.1673 acc 0.952 f1 0.955 3.9s
+  ep  23 s2 train 0.0337 val 0.1190 acc 0.966 f1 0.969 3.9s *
+  ep  24 s2 train 0.0137 val 0.1492 acc 0.966 f1 0.968 4.0s
+  ep  25 s2 train 0.0196 val 0.1070 acc 0.971 f1 0.971 3.9s *
+  ep  26 s2 train 0.0221 val 0.1571 acc 0.961 f1 0.965 4.2s
+  ep  27 s2 train 0.0294 val 0.1470 acc 0.937 f1 0.938 4.1s
+  ep  28 s2 train 0.0197 val 0.1734 acc 0.923 f1 0.929 3.9s
+  ep  29 s2 train 0.0248 val 0.1338 acc 0.966 f1 0.965 3.8s
+  ep  30 s2 train 0.0139 val 0.1472 acc 0.961 f1 0.961 4.0s
+  ep  31 s2 train 0.0077 val 0.1505 acc 0.966 f1 0.966 4.9s
+  ep  32 s2 train 0.0072 val 0.1470 acc 0.971 f1 0.971 4.1s
+  ep  33 s2 train 0.0289 val 0.1478 acc 0.966 f1 0.968 4.1s
+  ep  34 s2 train 0.0141 val 0.1736 acc 0.957 f1 0.957 4.2s
+  ep  35 s2 train 0.0151 val 0.1387 acc 0.966 f1 0.969 4.0s
+mnv3_kaggle_basic_f100_s505: done in 162s, 35 epochs (early_stopping), best epoch 25, energy 0.7608010543481976 Wh, val macro-F1 0.971
+[69/80] ext mnv3_kaggle_mixed_f100_s505 (attempt 1)
+mnv3_kaggle_mixed_f100_s505: train 966 val 207 test 209
+  ep   1 s1 train 1.1703 val 0.5674 acc 0.768 f1 0.760 12.7s *
+  ep   2 s1 train 0.9252 val 0.5234 acc 0.778 f1 0.784 4.4s *
+  ep   3 s1 train 0.9031 val 0.4443 acc 0.860 f1 0.868 3.7s *
+  ep   4 s1 train 0.9119 val 0.4074 acc 0.860 f1 0.862 4.0s *
+  ep   5 s1 train 0.7899 val 0.3826 acc 0.870 f1 0.864 3.9s *
+  ep   6 s2 train 0.7708 val 0.2859 acc 0.899 f1 0.905 5.3s *
+  ep   7 s2 train 0.7014 val 0.3124 acc 0.913 f1 0.912 4.2s
+  ep   8 s2 train 0.7235 val 0.2986 acc 0.913 f1 0.909 4.1s
+  ep   9 s2 train 0.7027 val 0.2519 acc 0.947 f1 0.955 3.7s *
+  ep  10 s2 train 0.6587 val 0.2172 acc 0.952 f1 0.948 3.9s *
+  ep  11 s2 train 0.6722 val 0.2564 acc 0.908 f1 0.911 4.0s
+  ep  12 s2 train 0.5860 val 0.1941 acc 0.947 f1 0.949 4.1s *
+  ep  13 s2 train 0.5924 val 0.2113 acc 0.923 f1 0.921 3.8s
+  ep  14 s2 train 0.5709 val 0.1622 acc 0.966 f1 0.966 4.1s *
+  ep  15 s2 train 0.4968 val 0.1648 acc 0.942 f1 0.943 3.9s
+  ep  16 s2 train 0.6071 val 0.1748 acc 0.952 f1 0.955 3.9s
+  ep  17 s2 train 0.5532 val 0.1800 acc 0.947 f1 0.950 3.8s
+  ep  18 s2 train 0.5739 val 0.1544 acc 0.957 f1 0.958 4.2s *
+  ep  19 s2 train 0.5074 val 0.1637 acc 0.947 f1 0.949 4.0s
+  ep  20 s2 train 0.5895 val 0.1168 acc 0.971 f1 0.973 3.8s *
+  ep  21 s2 train 0.5821 val 0.1400 acc 0.957 f1 0.958 3.6s
+  ep  22 s2 train 0.6022 val 0.1467 acc 0.971 f1 0.972 3.6s
+  ep  23 s2 train 0.5638 val 0.1141 acc 0.976 f1 0.977 3.6s *
+  ep  24 s2 train 0.4935 val 0.1151 acc 0.976 f1 0.977 3.8s
+  ep  25 s2 train 0.4862 val 0.1250 acc 0.981 f1 0.981 3.8s
+  ep  26 s2 train 0.5522 val 0.1221 acc 0.961 f1 0.963 3.7s
+  ep  27 s2 train 0.4548 val 0.1117 acc 0.966 f1 0.969 3.8s *
+  ep  28 s2 train 0.4799 val 0.1012 acc 0.981 f1 0.982 3.9s *
+  ep  29 s2 train 0.4789 val 0.1191 acc 0.976 f1 0.977 3.8s
+  ep  30 s2 train 0.4865 val 0.1205 acc 0.966 f1 0.969 4.1s
+  ep  31 s2 train 0.5602 val 0.1098 acc 0.981 f1 0.982 4.0s
+  ep  32 s2 train 0.5153 val 0.1086 acc 0.976 f1 0.977 3.7s
+  ep  33 s2 train 0.5388 val 0.1105 acc 0.971 f1 0.972 3.7s
+  ep  34 s2 train 0.5463 val 0.1084 acc 0.976 f1 0.976 4.0s
+  ep  35 s2 train 0.4531 val 0.0851 acc 0.981 f1 0.982 4.0s *
+  ep  36 s2 train 0.4504 val 0.0975 acc 0.981 f1 0.981 3.9s
+  ep  37 s2 train 0.4334 val 0.0894 acc 0.986 f1 0.986 4.0s
+  ep  38 s2 train 0.4822 val 0.1018 acc 0.971 f1 0.973 3.9s
+  ep  39 s2 train 0.3584 val 0.0888 acc 0.976 f1 0.977 4.0s
+  ep  40 s2 train 0.4309 val 0.0930 acc 0.986 f1 0.986 4.0s
+  ep  41 s2 train 0.4860 val 0.0894 acc 0.986 f1 0.986 4.1s
+  ep  42 s2 train 0.4061 val 0.1038 acc 0.976 f1 0.978 4.0s
+  ep  43 s2 train 0.4750 val 0.0904 acc 0.981 f1 0.981 4.4s
+  ep  44 s2 train 0.4040 val 0.0897 acc 0.976 f1 0.977 3.8s
+  ep  45 s2 train 0.4588 val 0.0892 acc 0.981 f1 0.982 3.8s
+mnv3_kaggle_mixed_f100_s505: done in 201s, 45 epochs (early_stopping), best epoch 35, energy 1.0559114474142812 Wh, val macro-F1 0.982
+[70/80] ext mnv3_kaggle_policy_f050_s202 (attempt 1)
+mnv3_kaggle_policy_f050_s202: train 485 val 207 test 207
+  ep   1 s1 train 1.2423 val 0.7595 acc 0.671 f1 0.643 9.0s *
+  ep   2 s1 train 0.7661 val 0.5310 acc 0.797 f1 0.799 0.7s *
+  ep   3 s1 train 0.5693 val 0.4591 acc 0.836 f1 0.840 0.7s *
+  ep   4 s1 train 0.4802 val 0.4577 acc 0.836 f1 0.847 0.7s *
+  ep   5 s1 train 0.4610 val 0.4656 acc 0.826 f1 0.837 0.6s
+  ep   6 s2 train 0.4322 val 0.3894 acc 0.841 f1 0.852 2.0s *
+  ep   7 s2 train 0.3111 val 0.3643 acc 0.850 f1 0.861 0.7s *
+  ep   8 s2 train 0.2887 val 0.2823 acc 0.879 f1 0.890 0.7s *
+  ep   9 s2 train 0.2178 val 0.3380 acc 0.865 f1 0.866 0.7s
+  ep  10 s2 train 0.2455 val 0.3090 acc 0.879 f1 0.885 0.7s
+  ep  11 s2 train 0.2683 val 0.2584 acc 0.903 f1 0.910 0.7s *
+  ep  12 s2 train 0.2084 val 0.2629 acc 0.899 f1 0.908 0.7s
+  ep  13 s2 train 0.1704 val 0.2457 acc 0.918 f1 0.928 0.7s *
+  ep  14 s2 train 0.1677 val 0.2697 acc 0.908 f1 0.911 0.7s
+  ep  15 s2 train 0.1314 val 0.2053 acc 0.937 f1 0.942 0.7s *
+  ep  16 s2 train 0.1516 val 0.2183 acc 0.928 f1 0.935 0.7s
+  ep  17 s2 train 0.0843 val 0.1825 acc 0.937 f1 0.942 0.8s *
+  ep  18 s2 train 0.1000 val 0.2608 acc 0.918 f1 0.924 0.7s
+  ep  19 s2 train 0.1076 val 0.3288 acc 0.894 f1 0.905 0.8s
+  ep  20 s2 train 0.1896 val 0.2331 acc 0.908 f1 0.914 0.7s
+  ep  21 s2 train 0.1575 val 0.2488 acc 0.899 f1 0.906 0.7s
+  ep  22 s2 train 0.1785 val 0.2524 acc 0.918 f1 0.926 0.7s
+  ep  23 s2 train 0.1116 val 0.2365 acc 0.913 f1 0.923 0.7s
+  ep  24 s2 train 0.1031 val 0.2372 acc 0.913 f1 0.920 0.9s
+  ep  25 s2 train 0.0763 val 0.2476 acc 0.908 f1 0.912 0.7s
+  ep  26 s2 train 0.0914 val 0.2109 acc 0.937 f1 0.944 0.7s
+  ep  27 s2 train 0.0707 val 0.2460 acc 0.908 f1 0.916 0.7s
+mnv3_kaggle_policy_f050_s202: done in 37s, 27 epochs (early_stopping), best epoch 17, energy 0.3772191916460881 Wh, val macro-F1 0.942
+[71/80] ext mnv3_kaggle_basic_f100_s404 (attempt 1)
+mnv3_kaggle_basic_f100_s404: train 967 val 208 test 207
+  ep   1 s1 train 0.8910 val 0.4490 acc 0.841 f1 0.842 12.4s *
+  ep   2 s1 train 0.4372 val 0.3280 acc 0.899 f1 0.904 3.6s *
+  ep   3 s1 train 0.3664 val 0.2722 acc 0.899 f1 0.907 3.6s *
+  ep   4 s1 train 0.2638 val 0.2239 acc 0.933 f1 0.938 3.7s *
+  ep   5 s1 train 0.2405 val 0.2727 acc 0.913 f1 0.919 3.5s
+  ep   6 s2 train 0.2328 val 0.2933 acc 0.889 f1 0.892 5.3s
+  ep   7 s2 train 0.1841 val 0.1306 acc 0.957 f1 0.959 3.9s *
+  ep   8 s2 train 0.1166 val 0.1253 acc 0.966 f1 0.969 4.6s *
+  ep   9 s2 train 0.1130 val 0.1485 acc 0.947 f1 0.950 4.0s
+  ep  10 s2 train 0.0789 val 0.1171 acc 0.966 f1 0.969 3.7s *
+  ep  11 s2 train 0.0827 val 0.1660 acc 0.952 f1 0.955 3.8s
+  ep  12 s2 train 0.1053 val 0.1304 acc 0.947 f1 0.949 3.8s
+  ep  13 s2 train 0.0579 val 0.1459 acc 0.962 f1 0.964 3.9s
+  ep  14 s2 train 0.0542 val 0.1859 acc 0.942 f1 0.946 3.6s
+  ep  15 s2 train 0.0523 val 0.1172 acc 0.966 f1 0.970 3.7s
+  ep  16 s2 train 0.0618 val 0.0984 acc 0.966 f1 0.968 3.8s *
+  ep  17 s2 train 0.0433 val 0.0907 acc 0.976 f1 0.978 4.0s *
+  ep  18 s2 train 0.0209 val 0.0980 acc 0.976 f1 0.978 4.1s
+  ep  19 s2 train 0.0332 val 0.1772 acc 0.957 f1 0.962 3.7s
+  ep  20 s2 train 0.0290 val 0.1031 acc 0.976 f1 0.978 3.7s
+  ep  21 s2 train 0.0429 val 0.2104 acc 0.947 f1 0.943 3.5s
+  ep  22 s2 train 0.0707 val 0.1875 acc 0.947 f1 0.947 3.6s
+  ep  23 s2 train 0.0336 val 0.1094 acc 0.962 f1 0.959 3.7s
+  ep  24 s2 train 0.0192 val 0.0627 acc 0.981 f1 0.983 4.4s *
+  ep  25 s2 train 0.0321 val 0.0977 acc 0.981 f1 0.982 3.9s
+  ep  26 s2 train 0.0162 val 0.0851 acc 0.971 f1 0.973 3.7s
+  ep  27 s2 train 0.0101 val 0.0997 acc 0.976 f1 0.978 4.8s
+  ep  28 s2 train 0.0259 val 0.1099 acc 0.981 f1 0.984 4.9s
+  ep  29 s2 train 0.0123 val 0.0857 acc 0.976 f1 0.978 4.2s
+  ep  30 s2 train 0.0123 val 0.0869 acc 0.976 f1 0.979 4.1s
+  ep  31 s2 train 0.0098 val 0.0886 acc 0.981 f1 0.983 3.9s
+  ep  32 s2 train 0.0129 val 0.0847 acc 0.976 f1 0.979 4.0s
+=== 2026-12-11 19:18 resumed at 70/80: runner stopped when the previous session ended; mnv3_kaggle_basic_f100_s404 was cut off mid-run and is parked and redone from scratch ===
+[71/80] ext mnv3_kaggle_basic_f100_s404 (attempt 1)
+mnv3_kaggle_basic_f100_s404: train 967 val 208 test 207
+  ep   1 s1 train 0.8910 val 0.4490 acc 0.841 f1 0.842 13.7s *
+  ep   2 s1 train 0.4372 val 0.3280 acc 0.899 f1 0.904 4.0s *
+  ep   3 s1 train 0.3664 val 0.2722 acc 0.899 f1 0.907 3.9s *
+  ep   4 s1 train 0.2638 val 0.2239 acc 0.933 f1 0.938 3.8s *
+  ep   5 s1 train 0.2405 val 0.2727 acc 0.913 f1 0.919 4.0s
+  ep   6 s2 train 0.2328 val 0.2933 acc 0.889 f1 0.892 5.2s
+  ep   7 s2 train 0.1841 val 0.1306 acc 0.957 f1 0.959 4.0s *
+  ep   8 s2 train 0.1166 val 0.1253 acc 0.966 f1 0.969 3.9s *
+  ep   9 s2 train 0.1130 val 0.1485 acc 0.947 f1 0.950 3.7s
+  ep  10 s2 train 0.0789 val 0.1171 acc 0.966 f1 0.969 3.6s *
+  ep  11 s2 train 0.0827 val 0.1660 acc 0.952 f1 0.955 4.1s
+  ep  12 s2 train 0.1053 val 0.1304 acc 0.947 f1 0.949 4.1s
+  ep  13 s2 train 0.0579 val 0.1459 acc 0.962 f1 0.964 3.9s
+  ep  14 s2 train 0.0542 val 0.1859 acc 0.942 f1 0.946 4.0s
+  ep  15 s2 train 0.0523 val 0.1172 acc 0.966 f1 0.970 3.9s
+  ep  16 s2 train 0.0618 val 0.0984 acc 0.966 f1 0.968 3.8s *
+  ep  17 s2 train 0.0433 val 0.0907 acc 0.976 f1 0.978 3.7s *
+  ep  18 s2 train 0.0209 val 0.0980 acc 0.976 f1 0.978 3.6s
+  ep  19 s2 train 0.0332 val 0.1772 acc 0.957 f1 0.962 3.6s
+  ep  20 s2 train 0.0290 val 0.1031 acc 0.976 f1 0.978 3.5s
+  ep  21 s2 train 0.0429 val 0.2104 acc 0.947 f1 0.943 3.9s
+  ep  22 s2 train 0.0707 val 0.1875 acc 0.947 f1 0.947 3.6s
+  ep  23 s2 train 0.0336 val 0.1094 acc 0.962 f1 0.959 3.6s
+  ep  24 s2 train 0.0192 val 0.0627 acc 0.981 f1 0.983 4.1s *
+  ep  25 s2 train 0.0321 val 0.0977 acc 0.981 f1 0.982 3.7s
+  ep  26 s2 train 0.0162 val 0.0851 acc 0.971 f1 0.973 3.7s
+  ep  27 s2 train 0.0101 val 0.0997 acc 0.976 f1 0.978 3.7s
+  ep  28 s2 train 0.0259 val 0.1099 acc 0.981 f1 0.984 3.6s
+  ep  29 s2 train 0.0123 val 0.0857 acc 0.976 f1 0.978 3.6s
+  ep  30 s2 train 0.0123 val 0.0869 acc 0.976 f1 0.979 3.5s
+  ep  31 s2 train 0.0098 val 0.0886 acc 0.981 f1 0.983 3.6s
+  ep  32 s2 train 0.0129 val 0.0847 acc 0.976 f1 0.979 3.5s
+  ep  33 s2 train 0.0051 val 0.0838 acc 0.986 f1 0.987 3.6s
+  ep  34 s2 train 0.0142 val 0.0829 acc 0.976 f1 0.979 3.6s
+mnv3_kaggle_basic_f100_s404: done in 150s, 34 epochs (early_stopping), best epoch 24, energy 0.7517053930423863 Wh, val macro-F1 0.983
+[72/80] ext mnv3_kaggle_policy_f100_s202 (attempt 1)
+mnv3_kaggle_policy_f100_s202: train 968 val 207 test 207
+  ep   1 s1 train 0.9148 val 0.4670 acc 0.778 f1 0.783 10.1s *
+  ep   2 s1 train 0.5451 val 0.4454 acc 0.802 f1 0.803 1.2s *
+  ep   3 s1 train 0.4259 val 0.3913 acc 0.836 f1 0.841 1.2s *
+  ep   4 s1 train 0.4299 val 0.4346 acc 0.821 f1 0.811 1.1s
+  ep   5 s1 train 0.4165 val 0.3874 acc 0.850 f1 0.855 1.1s *
+  ep   6 s2 train 0.3223 val 0.2822 acc 0.894 f1 0.898 2.8s *
+  ep   7 s2 train 0.3040 val 0.3756 acc 0.860 f1 0.866 1.4s
+  ep   8 s2 train 0.2467 val 0.1955 acc 0.913 f1 0.920 1.2s *
+  ep   9 s2 train 0.2078 val 0.2150 acc 0.913 f1 0.918 1.8s
+  ep  10 s2 train 0.2098 val 0.2644 acc 0.918 f1 0.925 1.3s
+  ep  11 s2 train 0.1894 val 0.1854 acc 0.923 f1 0.929 1.3s *
+  ep  12 s2 train 0.1599 val 0.2233 acc 0.923 f1 0.928 1.3s
+  ep  13 s2 train 0.1541 val 0.2273 acc 0.928 f1 0.931 1.5s
+  ep  14 s2 train 0.1825 val 0.1659 acc 0.928 f1 0.935 1.2s *
+  ep  15 s2 train 0.1347 val 0.1456 acc 0.937 f1 0.942 1.6s *
+  ep  16 s2 train 0.1220 val 0.1586 acc 0.947 f1 0.951 1.4s
+  ep  17 s2 train 0.1469 val 0.1637 acc 0.947 f1 0.951 1.3s
+  ep  18 s2 train 0.1248 val 0.1644 acc 0.961 f1 0.964 1.3s
+  ep  19 s2 train 0.1152 val 0.1822 acc 0.952 f1 0.955 1.2s
+  ep  20 s2 train 0.1283 val 0.1569 acc 0.952 f1 0.955 1.2s
+  ep  21 s2 train 0.1047 val 0.1717 acc 0.952 f1 0.954 1.3s
+  ep  22 s2 train 0.0942 val 0.1780 acc 0.947 f1 0.949 1.2s
+  ep  23 s2 train 0.1056 val 0.1817 acc 0.952 f1 0.955 1.2s
+  ep  24 s2 train 0.0932 val 0.2344 acc 0.937 f1 0.940 1.2s
+  ep  25 s2 train 0.0784 val 0.2074 acc 0.937 f1 0.942 1.2s
+mnv3_kaggle_policy_f100_s202: done in 50s, 25 epochs (early_stopping), best epoch 15, energy 0.5843892906825573 Wh, val macro-F1 0.942
+[73/80] ext mnv3_kaggle_none_f010_s202 (attempt 1)
+mnv3_kaggle_none_f010_s202: train 100 val 207 test 207
+  ep   1 s1 train 1.7095 val 1.1779 acc 0.580 f1 0.551 9.6s *
+  ep   2 s1 train 1.0127 val 0.9484 acc 0.667 f1 0.677 0.2s *
+  ep   3 s1 train 0.7322 val 0.7090 acc 0.758 f1 0.756 0.2s *
+  ep   4 s1 train 0.4815 val 0.6865 acc 0.729 f1 0.723 0.2s *
+  ep   5 s1 train 0.4168 val 0.6115 acc 0.768 f1 0.771 0.2s *
+  ep   6 s2 train 0.3663 val 0.7919 acc 0.744 f1 0.751 1.7s
+  ep   7 s2 train 0.2209 val 0.5034 acc 0.826 f1 0.829 0.3s *
+  ep   8 s2 train 0.1405 val 0.4508 acc 0.845 f1 0.836 0.4s *
+  ep   9 s2 train 0.0573 val 0.5630 acc 0.754 f1 0.739 0.3s
+  ep  10 s2 train 0.0380 val 0.6049 acc 0.807 f1 0.797 0.3s
+  ep  11 s2 train 0.0231 val 0.5750 acc 0.821 f1 0.813 0.2s
+  ep  12 s2 train 0.0148 val 0.5211 acc 0.845 f1 0.838 0.2s
+  ep  13 s2 train 0.0067 val 0.6275 acc 0.812 f1 0.802 0.2s
+  ep  14 s2 train 0.0120 val 0.6900 acc 0.807 f1 0.800 0.3s
+  ep  15 s2 train 0.0078 val 0.6689 acc 0.826 f1 0.826 0.2s
+  ep  16 s2 train 0.0025 val 0.6659 acc 0.831 f1 0.834 0.2s
+  ep  17 s2 train 0.0019 val 0.6585 acc 0.836 f1 0.838 0.2s
+  ep  18 s2 train 0.0012 val 0.6583 acc 0.831 f1 0.833 0.3s
+mnv3_kaggle_none_f010_s202: done in 21s, 18 epochs (early_stopping), best epoch 8, energy 0.10712571638163682 Wh, val macro-F1 0.836
+[74/80] ext mnv3_kaggle_basic_f010_s404 (attempt 1)
+mnv3_kaggle_basic_f010_s404: train 100 val 208 test 207
+  ep   1 s1 train 1.6474 val 1.2692 acc 0.466 f1 0.415 9.2s *
+  ep   2 s1 train 1.1024 val 0.9996 acc 0.712 f1 0.660 1.4s *
+  ep   3 s1 train 0.8641 val 0.7803 acc 0.774 f1 0.757 1.1s *
+  ep   4 s1 train 0.6109 val 0.6933 acc 0.779 f1 0.770 0.9s *
+  ep   5 s1 train 0.5542 val 0.6913 acc 0.731 f1 0.716 0.9s *
+  ep   6 s2 train 0.4704 val 0.5688 acc 0.798 f1 0.797 3.0s *
+  ep   7 s2 train 0.3387 val 0.6832 acc 0.745 f1 0.734 1.0s
+  ep   8 s2 train 0.3493 val 0.4825 acc 0.841 f1 0.854 0.9s *
+  ep   9 s2 train 0.2555 val 0.4948 acc 0.827 f1 0.842 0.8s
+  ep  10 s2 train 0.2298 val 0.4663 acc 0.827 f1 0.812 0.9s *
+  ep  11 s2 train 0.2450 val 0.4427 acc 0.846 f1 0.837 0.9s *
+  ep  12 s2 train 0.1637 val 0.4451 acc 0.861 f1 0.856 0.9s
+  ep  13 s2 train 0.2316 val 0.4101 acc 0.861 f1 0.852 0.9s *
+  ep  14 s2 train 0.1377 val 0.5008 acc 0.837 f1 0.822 0.9s
+  ep  15 s2 train 0.1700 val 0.5252 acc 0.822 f1 0.806 0.8s
+  ep  16 s2 train 0.1892 val 0.3846 acc 0.865 f1 0.856 0.8s *
+  ep  17 s2 train 0.1315 val 0.4200 acc 0.856 f1 0.851 0.6s
+  ep  18 s2 train 0.1455 val 0.3979 acc 0.870 f1 0.866 0.5s
+  ep  19 s2 train 0.0653 val 0.4123 acc 0.851 f1 0.838 0.5s
+  ep  20 s2 train 0.0824 val 0.5062 acc 0.832 f1 0.808 0.6s
+  ep  21 s2 train 0.0848 val 0.4474 acc 0.851 f1 0.837 0.6s
+  ep  22 s2 train 0.0768 val 0.4142 acc 0.865 f1 0.856 0.6s
+  ep  23 s2 train 0.0421 val 0.4221 acc 0.865 f1 0.857 0.6s
+  ep  24 s2 train 0.0475 val 0.4711 acc 0.875 f1 0.864 0.6s
+  ep  25 s2 train 0.1540 val 0.4290 acc 0.885 f1 0.875 0.7s
+  ep  26 s2 train 0.0451 val 0.4049 acc 0.889 f1 0.883 0.6s
+mnv3_kaggle_basic_f010_s404: done in 49s, 26 epochs (early_stopping), best epoch 16, energy 0.15935598643028864 Wh, val macro-F1 0.856
+[75/80] ext mnv3_kaggle_none_f100_s404 (attempt 1)
+mnv3_kaggle_none_f100_s404: train 967 val 208 test 207
+  ep   1 s1 train 0.7528 val 0.4349 acc 0.837 f1 0.839 10.4s *
+  ep   2 s1 train 0.2799 val 0.2866 acc 0.889 f1 0.899 1.2s *
+  ep   3 s1 train 0.2159 val 0.2259 acc 0.913 f1 0.919 1.2s *
+  ep   4 s1 train 0.1420 val 0.2008 acc 0.933 f1 0.936 1.1s *
+  ep   5 s1 train 0.1154 val 0.2101 acc 0.928 f1 0.934 1.2s
+  ep   6 s2 train 0.1339 val 0.4263 acc 0.875 f1 0.875 2.7s
+  ep   7 s2 train 0.1317 val 0.1435 acc 0.938 f1 0.942 1.5s *
+  ep   8 s2 train 0.0290 val 0.1092 acc 0.962 f1 0.966 1.4s *
+  ep   9 s2 train 0.0098 val 0.1107 acc 0.966 f1 0.970 1.2s
+  ep  10 s2 train 0.0031 val 0.1008 acc 0.966 f1 0.970 1.2s *
+  ep  11 s2 train 0.0009 val 0.0901 acc 0.971 f1 0.974 1.3s *
+  ep  12 s2 train 0.0006 val 0.0928 acc 0.966 f1 0.970 1.2s
+  ep  13 s2 train 0.0004 val 0.1025 acc 0.966 f1 0.970 1.2s
+  ep  14 s2 train 0.0003 val 0.0988 acc 0.966 f1 0.970 1.2s
+  ep  15 s2 train 0.0002 val 0.1014 acc 0.966 f1 0.970 1.4s
+  ep  16 s2 train 0.0002 val 0.1016 acc 0.966 f1 0.970 1.6s
+  ep  17 s2 train 0.0002 val 0.1048 acc 0.966 f1 0.970 1.3s
+  ep  18 s2 train 0.0002 val 0.1109 acc 0.966 f1 0.970 1.5s
+  ep  19 s2 train 0.0001 val 0.1104 acc 0.966 f1 0.969 1.4s
+  ep  20 s2 train 0.0001 val 0.1126 acc 0.966 f1 0.969 1.3s
+  ep  21 s2 train 0.0001 val 0.1084 acc 0.962 f1 0.965 1.2s
+mnv3_kaggle_none_f100_s404: done in 44s, 21 epochs (early_stopping), best epoch 11, energy 0.4766198271718439 Wh, val macro-F1 0.974
+[76/80] ext mnv3_kaggle_mixed_f010_s505 (attempt 1)
+mnv3_kaggle_mixed_f010_s505: train 100 val 207 test 209
+  ep   1 s1 train 1.6004 val 1.2216 acc 0.585 f1 0.538 9.5s *
+  ep   2 s1 train 1.2542 val 1.2412 acc 0.498 f1 0.538 0.7s
+  ep   3 s1 train 1.4870 val 1.0290 acc 0.556 f1 0.584 0.6s *
+  ep   4 s1 train 1.1470 val 0.7874 acc 0.778 f1 0.781 0.6s *
+  ep   5 s1 train 0.9691 val 0.7422 acc 0.792 f1 0.793 0.6s *
+  ep   6 s2 train 0.8790 val 0.8535 acc 0.633 f1 0.650 1.8s
+  ep   7 s2 train 0.5841 val 0.6889 acc 0.739 f1 0.740 0.6s *
+  ep   8 s2 train 1.1542 val 0.5692 acc 0.836 f1 0.850 0.6s *
+  ep   9 s2 train 0.8803 val 0.5715 acc 0.836 f1 0.851 0.6s
+  ep  10 s2 train 0.7280 val 0.6112 acc 0.792 f1 0.797 0.6s
+  ep  11 s2 train 0.7878 val 0.6239 acc 0.739 f1 0.733 0.6s
+  ep  12 s2 train 0.8576 val 0.5863 acc 0.783 f1 0.780 0.6s
+  ep  13 s2 train 0.7416 val 0.5557 acc 0.821 f1 0.820 0.6s *
+  ep  14 s2 train 0.7594 val 0.5036 acc 0.841 f1 0.839 0.6s *
+  ep  15 s2 train 0.9001 val 0.4835 acc 0.836 f1 0.845 0.6s *
+  ep  16 s2 train 0.7217 val 0.5256 acc 0.807 f1 0.809 0.7s
+  ep  17 s2 train 0.9658 val 0.5493 acc 0.797 f1 0.800 0.6s
+  ep  18 s2 train 0.7272 val 0.5540 acc 0.821 f1 0.822 0.7s
+  ep  19 s2 train 0.6578 val 0.5465 acc 0.802 f1 0.804 0.7s
+  ep  20 s2 train 0.7556 val 0.5548 acc 0.783 f1 0.786 0.8s
+  ep  21 s2 train 0.6939 val 0.5378 acc 0.773 f1 0.776 0.7s
+  ep  22 s2 train 0.7356 val 0.5220 acc 0.802 f1 0.802 0.6s
+  ep  23 s2 train 0.7943 val 0.5285 acc 0.816 f1 0.818 0.6s
+  ep  24 s2 train 0.8297 val 0.5319 acc 0.787 f1 0.791 0.6s
+  ep  25 s2 train 0.6312 val 0.5274 acc 0.802 f1 0.807 0.6s
+mnv3_kaggle_mixed_f010_s505: done in 34s, 25 epochs (early_stopping), best epoch 15, energy 0.18009169930782867 Wh, val macro-F1 0.845
+[77/80] ext mnv3_kaggle_basic_f025_s303 (attempt 1)
+mnv3_kaggle_basic_f025_s303: train 243 val 210 test 207
+  ep   1 s1 train 1.4562 val 0.9219 acc 0.700 f1 0.684 10.6s *
+  ep   2 s1 train 0.8076 val 0.6350 acc 0.757 f1 0.751 1.1s *
+  ep   3 s1 train 0.5836 val 0.5060 acc 0.819 f1 0.827 1.2s *
+  ep   4 s1 train 0.4232 val 0.4173 acc 0.871 f1 0.865 1.3s *
+  ep   5 s1 train 0.3740 val 0.4062 acc 0.843 f1 0.843 1.2s *
+  ep   6 s2 train 0.4274 val 0.4582 acc 0.824 f1 0.817 2.3s
+  ep   7 s2 train 0.3675 val 0.3589 acc 0.871 f1 0.874 1.1s *
+  ep   8 s2 train 0.2017 val 0.3034 acc 0.890 f1 0.887 1.1s *
+  ep   9 s2 train 0.1515 val 0.3123 acc 0.886 f1 0.886 1.1s
+  ep  10 s2 train 0.1699 val 0.2866 acc 0.914 f1 0.912 1.4s *
+  ep  11 s2 train 0.1462 val 0.2771 acc 0.890 f1 0.890 1.1s *
+  ep  12 s2 train 0.1175 val 0.2759 acc 0.886 f1 0.881 1.3s *
+  ep  13 s2 train 0.0959 val 0.2673 acc 0.905 f1 0.908 1.5s *
+  ep  14 s2 train 0.0598 val 0.2237 acc 0.919 f1 0.917 1.4s *
+  ep  15 s2 train 0.0455 val 0.2059 acc 0.924 f1 0.920 1.6s *
+  ep  16 s2 train 0.0600 val 0.2130 acc 0.919 f1 0.915 1.3s
+  ep  17 s2 train 0.0453 val 0.2193 acc 0.914 f1 0.909 1.1s
+  ep  18 s2 train 0.0223 val 0.2338 acc 0.910 f1 0.908 1.2s
+  ep  19 s2 train 0.0576 val 0.2092 acc 0.905 f1 0.903 1.1s
+  ep  20 s2 train 0.0531 val 0.2128 acc 0.938 f1 0.934 1.1s
+  ep  21 s2 train 0.0459 val 0.2605 acc 0.938 f1 0.934 1.1s
+  ep  22 s2 train 0.0564 val 0.4748 acc 0.848 f1 0.846 1.1s
+  ep  23 s2 train 0.0853 val 0.3185 acc 0.919 f1 0.911 1.1s
+  ep  24 s2 train 0.0250 val 0.3617 acc 0.905 f1 0.896 1.1s
+  ep  25 s2 train 0.0598 val 0.3009 acc 0.919 f1 0.919 1.1s
+mnv3_kaggle_basic_f025_s303: done in 49s, 25 epochs (early_stopping), best epoch 15, energy 0.26905241380758926 Wh, val macro-F1 0.920
+[78/80] ext mnv3_kaggle_mixed_f025_s101 (attempt 1)
+mnv3_kaggle_mixed_f025_s101: train 243 val 209 test 207
+  ep   1 s1 train 1.5954 val 1.1406 acc 0.440 f1 0.486 9.4s *
+  ep   2 s1 train 1.0851 val 0.6625 acc 0.818 f1 0.814 1.0s *
+  ep   3 s1 train 0.9099 val 0.5315 acc 0.856 f1 0.858 1.1s *
+  ep   4 s1 train 1.0798 val 0.4778 acc 0.833 f1 0.849 1.0s *
+  ep   5 s1 train 0.9068 val 0.4363 acc 0.856 f1 0.863 1.1s *
+  ep   6 s2 train 0.7817 val 0.3948 acc 0.866 f1 0.876 2.3s *
+  ep   7 s2 train 0.7712 val 0.4272 acc 0.852 f1 0.863 1.3s
+  ep   8 s2 train 0.8603 val 0.4041 acc 0.880 f1 0.889 1.3s
+  ep   9 s2 train 0.7770 val 0.3918 acc 0.885 f1 0.896 1.1s *
+  ep  10 s2 train 0.8760 val 0.3478 acc 0.900 f1 0.913 1.1s *
+  ep  11 s2 train 0.5519 val 0.3098 acc 0.890 f1 0.904 1.1s *
+  ep  12 s2 train 0.9286 val 0.3304 acc 0.904 f1 0.908 1.0s
+  ep  13 s2 train 0.6548 val 0.3010 acc 0.895 f1 0.900 1.0s *
+  ep  14 s2 train 0.5677 val 0.2642 acc 0.919 f1 0.920 1.0s *
+  ep  15 s2 train 0.4965 val 0.2538 acc 0.919 f1 0.925 1.1s *
+  ep  16 s2 train 0.8635 val 0.2739 acc 0.900 f1 0.909 1.0s
+  ep  17 s2 train 0.5500 val 0.2800 acc 0.919 f1 0.925 1.0s
+  ep  18 s2 train 0.5922 val 0.2412 acc 0.928 f1 0.934 1.0s *
+  ep  19 s2 train 0.5657 val 0.2484 acc 0.919 f1 0.924 1.0s
+  ep  20 s2 train 0.7828 val 0.2505 acc 0.923 f1 0.930 1.0s
+  ep  21 s2 train 0.7146 val 0.2586 acc 0.938 f1 0.942 1.0s
+  ep  22 s2 train 0.7000 val 0.2507 acc 0.933 f1 0.940 1.0s
+  ep  23 s2 train 0.7639 val 0.2674 acc 0.919 f1 0.925 1.0s
+  ep  24 s2 train 0.5305 val 0.2463 acc 0.938 f1 0.943 1.1s
+  ep  25 s2 train 0.5751 val 0.2460 acc 0.923 f1 0.930 1.0s
+  ep  26 s2 train 0.5071 val 0.2201 acc 0.928 f1 0.933 1.0s *
+  ep  27 s2 train 0.5141 val 0.2179 acc 0.952 f1 0.956 1.1s *
+  ep  28 s2 train 0.4994 val 0.2144 acc 0.933 f1 0.939 1.0s *
+  ep  29 s2 train 0.7827 val 0.2377 acc 0.928 f1 0.934 1.0s
+  ep  30 s2 train 0.5466 val 0.2306 acc 0.943 f1 0.949 1.1s
+  ep  31 s2 train 0.7077 val 0.2229 acc 0.928 f1 0.934 1.0s
+  ep  32 s2 train 0.3217 val 0.2235 acc 0.933 f1 0.936 1.0s
+  ep  33 s2 train 0.7199 val 0.2131 acc 0.947 f1 0.953 1.0s *
+  ep  34 s2 train 0.7069 val 0.2164 acc 0.938 f1 0.945 1.1s
+  ep  35 s2 train 0.4517 val 0.2143 acc 0.938 f1 0.942 1.0s
+  ep  36 s2 train 0.6596 val 0.2539 acc 0.914 f1 0.929 1.1s
+  ep  37 s2 train 0.7346 val 0.2213 acc 0.947 f1 0.953 1.0s
+  ep  38 s2 train 0.4197 val 0.2126 acc 0.933 f1 0.940 1.0s *
+  ep  39 s2 train 0.4877 val 0.2175 acc 0.938 f1 0.945 1.0s
+  ep  40 s2 train 0.5280 val 0.2030 acc 0.943 f1 0.947 1.0s *
+  ep  41 s2 train 0.7766 val 0.2173 acc 0.943 f1 0.949 1.0s
+  ep  42 s2 train 0.6643 val 0.2238 acc 0.938 f1 0.946 1.0s
+  ep  43 s2 train 0.7273 val 0.2207 acc 0.933 f1 0.942 1.0s
+  ep  44 s2 train 0.5172 val 0.2013 acc 0.952 f1 0.954 1.0s *
+  ep  45 s2 train 0.4510 val 0.1976 acc 0.938 f1 0.941 1.0s *
+  ep  46 s2 train 0.4613 val 0.1923 acc 0.938 f1 0.942 1.0s *
+  ep  47 s2 train 0.5516 val 0.1882 acc 0.943 f1 0.950 1.1s *
+  ep  48 s2 train 0.5033 val 0.1873 acc 0.952 f1 0.958 1.0s *
+  ep  49 s2 train 0.4310 val 0.1865 acc 0.957 f1 0.961 1.0s *
+  ep  50 s2 train 0.6939 val 0.1865 acc 0.947 f1 0.950 1.0s *
+  ep  51 s2 train 0.4174 val 0.1905 acc 0.943 f1 0.947 1.0s
+  ep  52 s2 train 0.7146 val 0.1970 acc 0.943 f1 0.947 1.0s
+  ep  53 s2 train 0.5804 val 0.1987 acc 0.947 f1 0.954 1.1s
+  ep  54 s2 train 0.5702 val 0.1959 acc 0.952 f1 0.958 1.0s
+  ep  55 s2 train 0.5746 val 0.1946 acc 0.952 f1 0.954 1.0s
+  ep  56 s2 train 0.5446 val 0.1945 acc 0.952 f1 0.954 1.0s
+  ep  57 s2 train 0.7676 val 0.1990 acc 0.943 f1 0.946 1.6s
+  ep  58 s2 train 0.5303 val 0.2022 acc 0.938 f1 0.943 1.4s
+  ep  59 s2 train 0.4405 val 0.2028 acc 0.938 f1 0.943 1.5s
+  ep  60 s2 train 0.5255 val 0.2022 acc 0.938 f1 0.943 1.5s

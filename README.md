@@ -116,10 +116,15 @@ tools/           results pipeline; a helper that restores the laptop lid setting
 - Each run records a fingerprint of `src/` (`code_sha256`). Figure and analysis scripts were added to `src/` during the runs, so runs carry several fingerprints; the training code is checked against the tag instead.
 - Working notes, decisions and corrections are dated in [logs/research_journal.md](logs/research_journal.md).
 
+## Licence
+
+The code (`src/`, `tools/`, `tests/`, `configs/` and the scripts in `paper/`) is released under the [MIT License](LICENSE), copyright (c) 2026 Keshab Upadhyay. The licence covers only this project's own code. It does not cover the images of any dataset, which keep their owners' terms (see [Data](#data)); the trained model files, which are not part of the repository; or the manuscript text.
+
 ## Before a public release
 
 [AUTHOR] To do before the repository is made public:
-- Choose a code licence.
+- Choose a licence for the released results and split files (CC BY 4.0 is suggested); MIT covers the code only.
 - Optional: have `tools/make_results.py` record full 64-character SHA-256 values in `results/analysis/MANIFEST_REAL_RESULTS.md` (it currently records the first 16 characters, which is enough to detect changes; git keeps the full history).
-- Add a citation (`CITATION.cff`) once the preprint exists.
+- Create the GitHub repository (suggested: https://github.com/CodeToAI-Studio/rice-leaf-augmentation) and archive the tagged release on Zenodo for a DOI.
+- Add the preprint to `CITATION.cff` as `preferred-citation` once it exists.
 - Leave out the figures that show thumbnails of primary-dataset (Kaggle) images: the audit comparison sheets involving `kaggle` in `figures/audit/`, `figures/augmentation/aug_examples_kaggle.png` and the Grad-CAM figure `figures/results/fig8_gradcam.*`. They are in this repository's history since commit `08a89ac`.
