@@ -37,3 +37,6 @@ top5_papers_lit_review/*.pdf
 results/smoke/
 experiments/smoke/
 results/_synthetic_pipeline/
+
+# Synthetic figures written by the code tests (fake numbers, never results)
+figures/_synthetic_test/

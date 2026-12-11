@@ -1,0 +1,2 @@
+d7ba9ef2e1e02c0a6935751feadf707d0998dc5cb6f1f484e2b61c0ad0d5265f *results/runs/a12/effb0_kaggle_none_f100_s789/logits.npz
+356d9110b56c257d35c1b1e84ab50df1a001f9e8d9a5010e08b733381860cd1c *results/runs/a11/mnv3_munna_none_f100_s789/logits.npz

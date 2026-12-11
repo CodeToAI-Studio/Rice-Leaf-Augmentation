@@ -2,7 +2,7 @@
 
 Does a basic augmentation pipeline do as well as advanced ones (AutoAugment, MixUp/CutMix) when only 10–100% of the training data is available, and what does each cost to train? This repository holds the pre-registered protocol, the code, the data splits and the experiment records for that study.
 
-**Status (2026-12-11).** The protocol was locked and tagged `prereg-v1.0` (commit `08a89ac`) before any run. The 250 runs are in progress on one laptop GPU (32 done at the last update). There are no results yet; this README will link them when the analysis is done.
+**Status (2026-12-11).** The protocol was locked and tagged `prereg-v1.0` (commit `08a89ac`) before any run. All 250 runs finished on 2026-12-11 and the pre-registered analysis has been run: see [results/analysis/report.md](results/analysis/report.md) and `figures/results/`. Two runs were retrained after a power cut, with identical logits (deviation D-1, [logs/deviations.md](logs/deviations.md)).
 
 ## Design
 
@@ -121,4 +121,4 @@ tools/           results pipeline; a helper that restores the laptop lid setting
 [AUTHOR] To do before the repository is made public:
 - Choose a code licence.
 - Add a citation (`CITATION.cff`) once the preprint exists.
-- Leave out the figures that show thumbnails of primary-dataset (Kaggle) images: the audit comparison sheets involving `kaggle` in `figures/audit/` and `figures/augmentation/aug_examples_kaggle.png`. They are in this repository's history since commit `08a89ac`.
+- Leave out the figures that show thumbnails of primary-dataset (Kaggle) images: the audit comparison sheets involving `kaggle` in `figures/audit/`, `figures/augmentation/aug_examples_kaggle.png` and the Grad-CAM figure `figures/results/fig8_gradcam.*`. They are in this repository's history since commit `08a89ac`.

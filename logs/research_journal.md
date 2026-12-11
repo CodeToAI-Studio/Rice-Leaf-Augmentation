@@ -370,3 +370,49 @@ Every setting in manuscript §3 was compared with spec v1.0 and with the code th
 - Manuscript §4 rewritten around 29 tokens with neutral placeholder sentences ("was", not "improved"); interpretation is left to the author after the results session. The 3 remaining `[RESULT]` markers are in the abstract and conclusion, which the author writes.
 - `make_results.py --synthetic` now adds synthetic D14 runs (built in tools/, not src/, so the run fingerprint is untouched), giving 250 synthetic runs, the same shape as the real plan. Full synthetic pipeline: preflight, analysis, figures and filling all pass.
 - Tests: `tests/test_fill_results.py` (exact values, minus signs, unknown keys and empty tables fail, source untouched, synthetic guard, manifest guard). 38 tests pass.
+
+## 2026-12-11 08:40: run plan paused for travel
+
+Stopped the run plan on purpose at 173/250 so the laptop could sleep unplugged while being carried. Nothing failed. The run in progress, a11 `mnv3_munna_mixed_f100_s123` (attempt 1, 174th in the order), had written only its config; it has no metrics.json, so the runner counts it as not done and will train it again from the start with the same seed when it restarts. No run spans the sleep, so no timing or energy value includes it. The restart appends to `logs/main_runs.log` instead of overwriting it.
+
+## 2026-12-11 11:35: power loss and sleep during runs 193-194
+
+The charger lost power at 10:58 (loose plug or power cut). On battery the idle sleep timer is 5 minutes (only the plugged-in settings were changed for the runs), so the laptop slept from 11:01 to 11:30 and woke when power returned and the lid was opened. The runner survived and carried on; nothing crashed.
+
+Affected runs, found by checking every finished run's window against the power events since the first run (22:44 on Dec 10; no earlier battery period overlaps any run) and every epoch time against its run's median:
+- a11 `mnv3_munna_none_f100_s789` (194th): epoch 8 logged 1,723 s against a median of 9 s, because the clock counted the sleep. Training time and energy are wrong.
+- a12 `effb0_kaggle_none_f100_s789` (193rd): its last minute, including evaluation and the inference-time measurement, ran on battery, where the GPU may be throttled.
+
+Plan: after run 250, move both runs' outputs (results, experiment folder, checkpoint) to an archive folder, not delete them, and train both again with the same seed and settings. Their accuracy metrics should come out identical (identical reruns are bit-exact); check by comparing the SHA-256 of the logits files, without reading any values. Report the reruns' time and energy, and record this as a deviation in spec §16.
+
+## 2026-12-11 13:05: Kaggle uploader checked
+
+Kaggle page for `dedeikhsandwisaputra/rice-leafs-disease-dataset`: owner and only collaborator Dede Ikhsan Dwi Saputra; version 1, last updated 9 June 2022 (the page's hover date); licence Unknown; no author list, DOI or suggested citation. BibTeX entry updated (author, year 2022). The page says 2,627 images; our download has 2,628 readable .jpg files (6 × 438, SHA-256 checked), the same count Abiyyu & Rahardi report, so the page's figure is Kaggle's own count. No change to the data.
+
+## 2026-12-11 12:35: run plan paused again for travel
+
+Stopped on purpose at 213/250 before the laptop was unplugged. The run in progress, a11 `mnv3_munna_mixed_f050_s789` (214th), had written only its config, so it will be trained again from the start with the same seed on restart. No run spans the sleep. The watcher and the lid-restore helper were stopped too and will be restarted with the runner; the lid setting (plugged in: Do nothing) is unchanged.
+
+## 2026-12-11 15:36: all 250 runs done; runs 193 and 194 rerun
+
+- Run 250 finished at 15:27. The lid helper restored the plugged-in lid-close action to Sleep at 15:28 (checked with `powercfg /qh`: AC 1). No failed attempts (`logs/run_failures.csv` was never created). Charger connected from 12:45 to the end, no sleep, and no new epoch-time outliers.
+- Runs 193 and 194 (affected by the 10:58 power cut) were archived and retrained with the same seed. Logits are byte-identical to the originals; only training time, energy and inference time changed (run 194's energy went from 187.2 Wh to 2.27 Wh). Recorded as deviation D-1 in `logs/deviations.md`.
+- Still to do: decide whether to restore plugged-in sleep and hibernate timeouts (author's choice), then run `tools/make_results.py`.
+
+## 2026-12-11 15:38: results pipeline run
+
+- `python -I tools/make_results.py`: preflight PASS (250/250 present and complete, none broken or unplanned). Analysis, figures 1–8 and `paper/draft/manuscript_filled.md` written (29 tokens filled; 3 free-text [RESULT] placeholders left for the author). Log: `logs/make_results_2026-12-11.log`.
+- Outcome as pre-registered: H1 not supported at 10/25/50% (basic not shown non-inferior to mixed; vs policy only at 50%; basic not cheaper than policy at 25/50%). H2 not supported: policy − mixed is negative at 10% (−3.59, CI −9.56 to 2.39) and at every fraction. Only Holm-significant primary contrast: mixed − basic at 25% (+1.99, p_Holm 0.046).
+- Reporting note: the H1 "Cheaper" flag compares median times and energies, as spec §12 says, while "Time ratio" is the median of per-seed ratios. They can disagree (10%, basic vs policy: medians 34.6 s vs 36.3 s, but the median per-seed ratio is 1.11). Explain this in the paper.
+- External macro-F1 is 0.25–0.33 for every arm (all 6 classes present in the 2,401 images), so the drop is real domain shift, not a missing-class artefact.
+
+## 2026-12-11 16:30: Results and Discussion drafted
+
+- `paper/draft/manuscript.md` v0.3: Section 4 (Results) written over the existing tokens and Section 5 (Discussion, 5.1–5.8) drafted; Limitations extended (five seeds, early-stopping epochs, unsearched AutoAugment policy, single-source external classes, implementation-dependent cost, D-1). Every number is a token; 144 tokens fill.
+- `tools/fill_results.py`: new keys `run.*` (per-cell mean, median and SD from all_runs.csv), `vsnone.*` (points versus none), `ext.*` (external accuracy and macro-F1 by source, per-class external F1) and `extconf.*` (external confusion shares). Tests: 38 passed.
+- §3.5: the D-1 reruns (2 workers, from scratch) reproduced their logits byte for byte, which covers the planned check that reruns with 2 workers are exact. A separate rerun of a main condition is now optional.
+- Found while writing: on the external set, narrow brown spot (BD5 only) and leaf scald (Dhan-Shomadhan only) are almost never recognised (F1 ≤ 7% for every arm); mixed predicts 68.5% of external narrow brown spot images as leaf blast. Class and source are confounded there.
+
+## 2026-12-11 16:45: abstract drafted
+
+- Abstract (about 255 words) and keywords written in `paper/draft/manuscript.md`, with every number as a token (151 tokens fill). The only `[RESULT` string left is the one in the conventions line, which explains the marker.

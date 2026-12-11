@@ -1,0 +1,22 @@
+Planned runs: 250. Present and complete: 250. Missing: 0. Broken: 0. Not in plan: 0.
+preflight PASS
+
+== analysis
+250 runs analysed -> C:\Users\kesha\research-project\results\analysis
+
+== figures 1-7
+C:\Users\kesha\research-project\figures\results\fig1_macro_f1_vs_fraction.png
+C:\Users\kesha\research-project\figures\results\fig2_per_class_f1_change.png
+C:\Users\kesha\research-project\figures\results\fig3_cost.png
+C:\Users\kesha\research-project\figures\results\fig4_confusion.png
+C:\Users\kesha\research-project\figures\results\fig5_reliability.png
+C:\Users\kesha\research-project\figures\results\fig6_corruption.png
+C:\Users\kesha\research-project\figures\results\fig7_external.png
+
+== figure 8 (Grad-CAM)
+C:\Users\kesha\research-project\figures\results\fig8_gradcam.png | maps with signal: 24 of 24
+
+== manuscript numbers
+29 tokens filled -> C:\Users\kesha\research-project\paper\draft\manuscript_filled.md  (3 free-text [RESULT] placeholders remain for the author)
+
+done: C:\Users\kesha\research-project\results\analysis\report.md, figures in C:\Users\kesha\research-project\figures\results, manifest C:\Users\kesha\research-project\results\analysis\MANIFEST.md
