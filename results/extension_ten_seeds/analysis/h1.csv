@@ -1,0 +1,4 @@
+block,fraction,policy_basic_minus_adv_ci_low,policy_noninferior,policy_basic_cheaper,policy_time_ratio_median,policy_time_ratio_range,policy_energy_ratio_median,mixed_basic_minus_adv_ci_low,mixed_noninferior,mixed_basic_cheaper,mixed_time_ratio_median,mixed_time_ratio_range,mixed_energy_ratio_median,h1_holds
+main,0.1,-0.2397383111663629,True,False,1.1454749314552972,0.92-1.87,0.9723434258011872,-3.6731043283603864,False,True,0.7128980411044993,0.35-1.63,0.5618784140931198,False
+main,0.25,-1.4015729468040645,True,False,1.398136236611506,1.17-1.69,1.1034005547329946,-2.86107114347534,False,True,0.6026244242044809,0.32-0.78,0.5641622410779366,False
+main,0.5,-2.110909984072198,False,False,1.9791711392025422,1.10-2.40,0.8222286376209855,-3.1661530441198664,False,True,0.5343637896273772,0.32-1.07,0.4480262591978942,False

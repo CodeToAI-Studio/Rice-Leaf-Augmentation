@@ -51,3 +51,15 @@ def test_main_guards(tmp_path):
     (ana / "MANIFEST_SYNTHETIC_CODE_TEST.md").unlink()
     with pytest.raises(SystemExit):  # no manifest = preflight never passed
         fr.main(["--analysis", str(ana), "--manuscript", str(ms)])
+
+
+def test_exploratory_tokens_only_skipped_in_code_test(tmp_path):
+    ana = analysis(tmp_path)
+    V, T = fr.load(ana)
+    text = "{{x10.h1.main.f010.mixed_basic_minus_adv_ci_low|.1f}} {{ci:x10.h2.main.f010}} {{table:summary:main:x10}} {{sens.main.basic-none.f010.mdd5}}"
+    _, missing = fr.fill(text, V, T)
+    assert len(missing) == 4  # real results: a missing exploratory number is an error
+    out, missing = fr.fill(text, V, T, skip_exploratory=True)
+    assert not missing and out.count("[exploratory: not in the code test]") == 4
+    _, missing = fr.fill("{{contrast.main.policy-basic.f010.mean_diff}}", V, T, skip_exploratory=True)
+    assert len(missing) == 1  # registered numbers are never skipped

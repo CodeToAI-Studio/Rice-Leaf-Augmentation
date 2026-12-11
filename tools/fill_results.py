@@ -297,13 +297,21 @@ def resolve(tok, V, T):
     return fmt(V[key], spec or None)
 
 
-def fill(text, V, T):
+def exploratory_token(tok):
+    """Tokens of the exploratory analyses (sensitivity, ten seeds), which a synthetic code test does not have."""
+    tok = tok.strip()
+    return tok.startswith(("x10.", "sens.", "ci:x10.")) or (tok.startswith("table:") and tok.endswith(":x10"))
+
+
+def fill(text, V, T, skip_exploratory=False):
     missing = []
 
     def sub(m):
         try:
             return MINUS.sub("\u2212", resolve(m.group(1), V, T))  # typographic minus for negative numbers
         except KeyError as e:
+            if skip_exploratory and exploratory_token(m.group(1)):
+                return "[exploratory: not in the code test]"
             missing.append(f"{m.group(0)} -> {e.args[0]}")
             return m.group(0)
 
@@ -330,7 +338,7 @@ def main(argv=None):
         return 0
     src = Path(a.manuscript)
     text = src.read_text(encoding="utf-8")
-    filled, missing = fill(text, V, T)
+    filled, missing = fill(text, V, T, skip_exploratory=synthetic)
     n_tokens = len(TOKEN.findall(text))
     if missing:
         sys.exit(f"{len(missing)} of {n_tokens} tokens did not resolve:\n  " + "\n  ".join(missing))
