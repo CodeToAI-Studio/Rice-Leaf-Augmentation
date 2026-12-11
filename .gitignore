@@ -41,3 +41,5 @@ results/_synthetic_pipeline/
 
 # Synthetic figures written by the code tests (fake numbers, never results)
 figures/_synthetic_test/
+# strings the release builder must never publish (kept local)
+.release_private_strings

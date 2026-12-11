@@ -291,7 +291,10 @@ def main(argv=None):
     for old in ("MANIFEST.md", REAL_NAME, SYNTH_NAME):  # never leave a manifest of another kind next to this one
         (ana / old).unlink(missing_ok=True)
     (ana / mname).write_text(manifest([ana, fig], timings, res, a.synthetic, started), encoding="utf-8")
-    step("manuscript numbers", ["tools/fill_results.py", "--analysis", str(ana)], timings)
+    if (ROOT / "paper" / "draft" / "manuscript.md").exists():
+        step("manuscript numbers", ["tools/fill_results.py", "--analysis", str(ana)], timings)
+    else:  # e.g. a public copy made before the manuscript is published
+        print("\n== manuscript numbers: skipped (no paper/draft/manuscript.md)")
     print(f"\ndone: {ana / 'report.md'}, figures in {fig}, manifest {ana / mname}")
     return 0
 
