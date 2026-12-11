@@ -87,7 +87,7 @@ python -I tools/make_results.py              # writes results/analysis/ and figu
 python -I tools/make_results.py --synthetic  # the same pipeline on fake results, as a code test
 ```
 
-It first runs a preflight: every planned run present and complete, configs matching the plan, finite logits, checkpoints and split hashes, one GPU and one software setup, and training code identical to `prereg-v1.0`. It refuses to analyse anything if a planned run is missing (the only allowed gap is the pre-registered cut, with `--accept-cut`). Then it runs the pre-registered analysis (`src/analysis/analyze.py`), figures 1–7 (`src/figures/results_figures.py`), the Grad-CAM figure (`src/figures/gradcam.py`), and writes `MANIFEST.md` with the SHA-256 of every output. Last, `tools/fill_results.py` fills the `{{...}}` number tokens in the manuscript draft from the analysis files into `paper/draft/manuscript_filled.md`, so no number in the paper is copied by hand; it stops if any token has no value, and never writes synthetic numbers into `paper/`.
+It first runs a preflight: every planned run present and complete, configs matching the plan, finite logits, checkpoints and split hashes, one GPU and one software setup, and training code identical to `prereg-v1.0`. It refuses to analyse anything if a planned run is missing (the only allowed gap is the pre-registered cut, with `--accept-cut`). Then it runs the pre-registered analysis (`src/analysis/analyze.py`), figures 1–7 (`src/figures/results_figures.py`), the Grad-CAM figure (`src/figures/gradcam.py`), and writes `MANIFEST_REAL_RESULTS.md` with the SHA-256 of every output (the synthetic code test writes `MANIFEST_SYNTHETIC_CODE_TEST.md` instead, in its own folder). Last, `tools/fill_results.py` fills the `{{...}}` number tokens in the manuscript draft from the analysis files into `paper/draft/manuscript_filled.md`, so no number in the paper is copied by hand; it stops if any token has no value, and never writes synthetic numbers into `paper/`.
 
 ## Repository map
 
@@ -120,5 +120,6 @@ tools/           results pipeline; a helper that restores the laptop lid setting
 
 [AUTHOR] To do before the repository is made public:
 - Choose a code licence.
+- Optional: have `tools/make_results.py` record full 64-character SHA-256 values in `results/analysis/MANIFEST_REAL_RESULTS.md` (it currently records the first 16 characters, which is enough to detect changes; git keeps the full history).
 - Add a citation (`CITATION.cff`) once the preprint exists.
 - Leave out the figures that show thumbnails of primary-dataset (Kaggle) images: the audit comparison sheets involving `kaggle` in `figures/audit/`, `figures/augmentation/aug_examples_kaggle.png` and the Grad-CAM figure `figures/results/fig8_gradcam.*`. They are in this repository's history since commit `08a89ac`.

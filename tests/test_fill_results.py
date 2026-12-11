@@ -17,7 +17,8 @@ def analysis(tmp, synthetic=False):
         "block,fraction,contrast,n_seeds,mean_diff,sd,ci_low,ci_high,d_z,p,boot_low,boot_high,seed_diffs,p_holm\n"
         "main,0.1,basic - none,5,-1.25,1,-3.5,1.04,-0.5,0.0004,-3.0,0.9,x,0.02\n", encoding="utf-8")
     (ana / "all_runs.csv").write_text("block\nmain\nmain\n", encoding="utf-8")
-    (ana / "MANIFEST.md").write_text("# Manifest\nResults: x" + (" (SYNTHETIC)" if synthetic else "") + "\n", encoding="utf-8")
+    name = "MANIFEST_SYNTHETIC_CODE_TEST.md" if synthetic else "MANIFEST_REAL_RESULTS.md"
+    (ana / name).write_text("# Manifest\nResults: x" + (" (SYNTHETIC)" if synthetic else "") + "\n", encoding="utf-8")
     return ana
 
 
@@ -47,6 +48,6 @@ def test_main_guards(tmp_path):
     assert ms.read_text(encoding="utf-8") == "x {{runs.n|.0f}}"  # source untouched
     with pytest.raises(SystemExit):  # synthetic numbers never go into paper/
         fr.main(["--analysis", str(ana), "--manuscript", str(ms), "--out", str(ROOT / "paper" / "x.md")])
-    (ana / "MANIFEST.md").unlink()
+    (ana / "MANIFEST_SYNTHETIC_CODE_TEST.md").unlink()
     with pytest.raises(SystemExit):  # no manifest = preflight never passed
         fr.main(["--analysis", str(ana), "--manuscript", str(ms)])

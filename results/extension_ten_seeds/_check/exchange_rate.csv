@@ -1,0 +1,13 @@
+block,arm,fraction,arm_macro_f1,none_fraction_needed
+main,basic,0.1,0.8373486783750697,13%
+main,basic,0.25,0.9075312925931567,38%
+main,basic,0.5,0.9357763169367004,65%
+main,basic,1.0,0.9569569473670606,not reached
+main,policy,0.1,0.822406775356891,10%
+main,policy,0.25,0.906503956051187,37%
+main,policy,0.5,0.9392296161935118,72%
+main,policy,1.0,0.9551102890773592,not reached
+main,mixed,0.1,0.8582996587430942,17%
+main,mixed,0.25,0.9274524488559928,52%
+main,mixed,0.5,0.9438105498131716,81%
+main,mixed,1.0,0.9666317343393042,not reached

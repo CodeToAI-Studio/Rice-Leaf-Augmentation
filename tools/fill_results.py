@@ -6,7 +6,7 @@
 
 The source manuscript is never modified. Every token must resolve, or the script stops
 and lists the ones that did not. It refuses to run unless tools/make_results.py wrote a
-MANIFEST.md (so the preflight passed), and output made from synthetic results is written
+a manifest (MANIFEST_REAL_RESULTS.md, so the preflight passed), and output made from synthetic results is written
 next to them with a SYNTHETIC banner, never into paper/.
 
 Token syntax (inside the manuscript):
@@ -29,6 +29,8 @@ Keys (B = block main/a12/a11, fNNN = fraction x100 as 010/025/050/100):
   vsnone.B.ARM.fNNN.COL       difference of means from the none arm, in points (score columns)
   ext.B.ARM.fNNN.SRC.COL      external accuracy/macro_f1 per source; ext.B.ARM.fNNN.all.f1_CLASS per class
   extconf.B.ARM.fNNN.T.P      share of external class-T images predicted as P (pooled over seeds)
+  sens.main.A-C.fNNN.COL      sensitivity analysis (results/exploratory/sensitivity.csv)
+  x10.KEY, {{table:N:B:x10}}  the exploratory ten-seed analysis (results/extension_ten_seeds/analysis/)
 """
 from __future__ import annotations
 
@@ -69,7 +71,7 @@ def read(path: Path):
         return [{k: parse(v) for k, v in r.items()} for r in csv.DictReader(fh)]
 
 
-def load(ana: Path):
+def load(ana: Path, exploratory: bool = True):
     """Flat key -> value dictionary, plus the raw tables."""
     T = {n: read(ana / f"{n}.csv") for n in ("all_runs", "contrasts", "h1", "h2", "exchange_rate", "secondary", "d14")}
     V = {"runs.n": len(T["all_runs"])}
@@ -97,7 +99,25 @@ def load(ana: Path):
                 V[f"d14.{arm}.{k}.mean"], V[f"d14.{arm}.{k}.min"], V[f"d14.{arm}.{k}.max"] = float(np.mean(vals)), min(vals), max(vals)
     add_run_keys(V, T["all_runs"])
     add_external_keys(V, ana.parent / "runs")
+    if exploratory:
+        add_exploratory_keys(V, T, ana.parent)
     return V, T
+
+
+def add_exploratory_keys(V, T, results: Path):
+    """Exploratory analyses (configs/extension_ten_seeds.md), only when their files exist:
+      sens.main.A-C.fNNN.COL     results/exploratory/sensitivity.csv
+      x10.<any key above>        the ten-seed analysis in results/extension_ten_seeds/analysis/
+    Tables of the ten-seed analysis: {{table:NAME:BLOCK:x10}}."""
+    for r in read(results / "exploratory" / "sensitivity.csv"):
+        a, c = [s.strip() for s in r["contrast"].split("-")]
+        for k, v in r.items():
+            V[f"sens.main.{a}-{c}.{fkey(r['fraction'])}.{k}"] = v
+    ext = results / "extension_ten_seeds" / "analysis"
+    if (ext / "contrasts.csv").exists():
+        V10, T10 = load(ext, exploratory=False)
+        V.update({f"x10.{k}": v for k, v in V10.items()})
+        T["x10"] = T10
 
 
 def add_run_keys(V, rows):
@@ -252,15 +272,20 @@ def resolve(tok, V, T):
     tok = tok.strip()
     if tok.startswith("table:"):
         parts = tok.split(":")
-        if parts[1] != "d14" and len(parts) != 3:
+        if parts[1] != "d14" and len(parts) not in (3, 4):
             raise KeyError(tok)
-        rows = table(parts[1], parts[2] if len(parts) == 3 else None, T)
+        src = T
+        if len(parts) == 4:
+            if parts[3] != "x10" or "x10" not in T:
+                raise KeyError(f"{tok} (no ten-seed analysis)")
+            src = T["x10"]
+        rows = table(parts[1], parts[2] if len(parts) >= 3 else None, src)
         if not rows:
             raise KeyError(f"{tok} (no rows)")
         return "\n".join(rows)
     if tok.startswith("ci:"):
         base = tok[3:]
-        col = "policy_minus_mixed" if base.startswith("h2.") else "mean_diff"
+        col = "policy_minus_mixed" if base.startswith(("h2.", "x10.h2.")) else "mean_diff"
         keys = [f"{base}.{col}", f"{base}.ci_low", f"{base}.ci_high"]
         missing = [k for k in keys if V.get(k) is None]
         if missing:
@@ -293,10 +318,11 @@ def main(argv=None):
     ap.add_argument("--list", action="store_true", help="print every key and value, then stop")
     a = ap.parse_args(argv)
     ana = Path(a.analysis)
-    manifest = ana / "MANIFEST.md"
-    if not manifest.exists():
-        sys.exit(f"no {manifest}: run tools/make_results.py first (its preflight must pass)")
-    synthetic = "(SYNTHETIC)" in manifest.read_text(encoding="utf-8")
+    found = [ana / n for n in ("MANIFEST_REAL_RESULTS.md", "MANIFEST_SYNTHETIC_CODE_TEST.md", "MANIFEST.md") if (ana / n).exists()]
+    if not found:
+        sys.exit(f"no manifest in {ana}: run tools/make_results.py first (its preflight must pass)")
+    manifest = found[0]
+    synthetic = manifest.name == "MANIFEST_SYNTHETIC_CODE_TEST.md" or "(SYNTHETIC)" in manifest.read_text(encoding="utf-8")
     V, T = load(ana)
     if a.list:
         for k in sorted(V):
