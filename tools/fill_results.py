@@ -25,6 +25,10 @@ Keys (B = block main/a12/a11, fNNN = fraction x100 as 010/025/050/100):
   sec.B.ARM.fNNN.COL          secondary.csv  (e.g. test_macro_f1_mean, external_macro_f1_mean, train_seconds_mean)
   d14.ARM.COL.mean|min|max    d14.csv summarised over seeds; d14.ARM.sSEED.COL per seed
   runs.n                      number of analysed runs
+  run.B.ARM.fNNN.COL.mean|median|sd   all_runs.csv over seeds (e.g. test_f1_BS, train_seconds, epochs)
+  vsnone.B.ARM.fNNN.COL       difference of means from the none arm, in points (score columns)
+  ext.B.ARM.fNNN.SRC.COL      external accuracy/macro_f1 per source; ext.B.ARM.fNNN.all.f1_CLASS per class
+  extconf.B.ARM.fNNN.T.P      share of external class-T images predicted as P (pooled over seeds)
 """
 from __future__ import annotations
 
@@ -91,7 +95,65 @@ def load(ana: Path):
             vals = [r[k] for r in rows if isinstance(r.get(k), float)]
             if vals:
                 V[f"d14.{arm}.{k}.mean"], V[f"d14.{arm}.{k}.min"], V[f"d14.{arm}.{k}.max"] = float(np.mean(vals)), min(vals), max(vals)
+    add_run_keys(V, T["all_runs"])
+    add_external_keys(V, ana.parent / "runs")
     return V, T
+
+
+def add_run_keys(V, rows):
+    """run.B.ARM.fNNN.COL.mean|median|sd over seeds, from all_runs.csv; vsnone.B.ARM.fNNN.COL is the
+    difference of means from the none arm in points (x100), for score columns."""
+    cells = defaultdict(list)
+    for r in rows:
+        if r.get("block") and r.get("arm") and r.get("fraction") is not None:
+            cells[(r["block"], r["arm"], fkey(r["fraction"]))].append(r)
+    for (b, arm, f), rs in cells.items():
+        for col in rs[0]:
+            vals = [r[col] for r in rs if isinstance(r.get(col), float) and not isinstance(r.get(col), bool)]
+            if col in ("fraction", "seed", "n_train") or len(vals) != len(rs) or not vals or any(np.isnan(vals)):
+                continue
+            base = f"run.{b}.{arm}.{f}.{col}"
+            V[base + ".mean"], V[base + ".median"] = float(np.mean(vals)), float(np.median(vals))
+            V[base + ".sd"] = float(np.std(vals, ddof=1)) if len(vals) > 1 else None
+    for (b, arm, f) in cells:
+        for k in [k for k in V if k.startswith(f"run.{b}.{arm}.{f}.") and k.endswith(".mean")]:
+            col = k[len(f"run.{b}.{arm}.{f}."):-len(".mean")]
+            ref = V.get(f"run.{b}.none.{f}.{col}.mean")
+            if ref is not None and (col.startswith(("test_f1", "test_macro", "test_acc", "external_", "unseen_", "seen_"))):
+                V[f"vsnone.{b}.{arm}.{f}.{col}"] = 100 * (V[k] - ref)
+
+
+def add_external_keys(V, runs_root: Path):
+    """From each run's metrics.json (external set, primary-dataset models), means over seeds:
+      ext.B.ARM.fNNN.SOURCE.accuracy|macro_f1   per source (bd5, dhan, rimi, sethy)
+      ext.B.ARM.fNNN.all.f1_CLASS               per-class F1 on the whole external set
+      extconf.B.ARM.fNNN.TRUE.PRED              share of TRUE-class images predicted as PRED (pooled over seeds)
+    Missing fields (e.g. synthetic results) just leave the keys out."""
+    import json
+    groups = defaultdict(list)
+    for p in sorted(runs_root.glob("*/*/metrics.json")) if runs_root.exists() else []:
+        m = json.loads(p.read_text(encoding="utf-8"))
+        c = m.get("config", {})
+        if "external" not in m or not c.get("arm"):
+            continue
+        groups[(c.get("block"), c["arm"], fkey(c["fraction"]), tuple(c.get("classes", [])))].append(m)
+    for (b, arm, f, classes), ms in groups.items():
+        for s in sorted({s for m in ms for s in m.get("external_by_source", {})}):
+            for col in ("accuracy", "macro_f1"):
+                vals = [m["external_by_source"][s][col] for m in ms if s in m.get("external_by_source", {})]
+                if len(vals) == len(ms):
+                    V[f"ext.{b}.{arm}.{f}.{s}.{col}"] = float(np.mean(vals))
+        if classes and all("per_class_f1" in m["external"] for m in ms):
+            pc = np.mean([m["external"]["per_class_f1"] for m in ms], axis=0)
+            for cls, v in zip(classes, pc):
+                V[f"ext.{b}.{arm}.{f}.all.f1_{cls}"] = float(v)
+        if classes and all("confusion" in m["external"] for m in ms):
+            cm = np.sum([m["external"]["confusion"] for m in ms], axis=0).astype(float)
+            rows = cm.sum(axis=1, keepdims=True)
+            share = np.divide(cm, rows, out=np.zeros_like(cm), where=rows > 0)
+            for i, t in enumerate(classes):
+                for j, pr in enumerate(classes):
+                    V[f"extconf.{b}.{arm}.{f}.{t}.{pr}"] = float(share[i, j])
 
 
 def fmt(v, spec=None):
