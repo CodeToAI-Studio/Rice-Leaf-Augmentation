@@ -464,3 +464,12 @@ Stopped on purpose at 213/250 before the laptop was unplugged. The run in progre
 ### 2026-12-11 — pre-submission check (step A)
 
 - Checked tokens, typed numbers, citations, cross-references, figure/table numbering, figure files and typography; report in paper/draft/presubmission_check.md. All passed. Fixed: -ise/-ize consistency (5 words), "first author" -> "author". Updated reviewer_objections.md (objections 1 and 12) and practice_questions.md (new question 17) with the ten-seed results. Open for the author: length (~8,700 words), abstract 264 words, "we" vs single author, 15 [AUTHOR] gaps, three bib checks, figure resolution, clean public release.
+
+### 2026-12-11 — public release copy (step B)
+
+- tools/make_release.py builds the public copy in ../rice-leaf-augmentation: clones the repository, keeps only allowed files in every commit (git filter-branch), keeps commit dates, messages and the prereg-v1.0 tag, purges removed data, adds PROVENANCE.md (removed files and the original-to-public commit map) and FIGURES.md, and checks the result. Nothing is pushed.
+- First build failed its own check: the builder listed a private string literally. Moved the list to the gitignored .release_private_strings and amended the builder commit (0fbedcd -> 712ad91, never pushed) so the string is in no commit.
+- Final build: 20 commits, 1,537 files, prereg-v1.0 = be17d04 (was 08a89ac). Checks passed: only allowed files in every commit, no removed image reachable, training code identical to the tag, no private strings. Independent check: no Kaggle image, paper/ or private notes in any commit. Full test suite in the public copy: 39 passed.
+- Local Windows paths (user folder name) remain in four logs and the .bib note; left as they are.
+- tools/make_results.py now skips the manuscript step when paper/draft/manuscript.md is absent (public copy before publication).
+- Author chose CC BY 4.0 for the split files, audit outputs, run results, analysis outputs and project-made figures: LICENSE-DATA.md added (with the CC BY images inside some figures credited), README licence section and the data availability statement updated, builder allows LICENSE-DATA.md.

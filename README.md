@@ -118,12 +118,11 @@ tools/           results pipeline; a helper that restores the laptop lid setting
 
 ## Licence
 
-The code (`src/`, `tools/`, `tests/`, `configs/` and the scripts in `paper/`) is released under the [MIT License](LICENSE), copyright (c) 2026 Keshab Upadhyay. The licence covers only this project's own code. It does not cover the images of any dataset, which keep their owners' terms (see [Data](#data)); the trained model files, which are not part of the repository; or the manuscript text.
+The code (`src/`, `tools/`, `tests/`, `configs/` and the scripts in `paper/`) is released under the [MIT License](LICENSE), copyright (c) 2026 Keshab Upadhyay. The split files, audit outputs, per-run results and analysis outputs, and the figures made by this project are released under [CC BY 4.0](LICENSE-DATA.md). Neither licence covers the images of any dataset, which keep their owners' terms (see [Data](#data)); the trained model files, which are not part of the repository; or the manuscript text. Details, including the CC BY images inside some figures, are in [LICENSE-DATA.md](LICENSE-DATA.md).
 
 ## Before a public release
 
 [AUTHOR] To do before the repository is made public:
-- Choose a licence for the released results and split files (CC BY 4.0 is suggested); MIT covers the code only.
 - Optional: have `tools/make_results.py` record full 64-character SHA-256 values in `results/analysis/MANIFEST_REAL_RESULTS.md` (it currently records the first 16 characters, which is enough to detect changes; git keeps the full history).
 - Create the GitHub repository (suggested: https://github.com/CodeToAI-Studio/rice-leaf-augmentation) and archive the tagged release on Zenodo for a DOI.
 - Add the preprint to `CITATION.cff` as `preferred-citation` once it exists.

@@ -49,7 +49,7 @@ KEEP = [
     r"|biology_check_[^/]*\.md|pilot_[^/]*\.md|pilot_run\.log|main_runs\.log|extension_runs\.log"
     r"|extension_failures\.csv|make_results_[^/]*\.log)$",
     r"^references/(research_project\.bib|search_log_[^/]*\.md)$",
-    r"^(README\.md|LICENSE|CITATION\.cff|requirements\.txt|\.gitignore)$",
+    r"^(README\.md|LICENSE|LICENSE-DATA\.md|CITATION\.cff|requirements\.txt|\.gitignore)$",
 ]
 KEEP_RE = [re.compile(p) for p in KEEP]
 FINAL_ONLY = {"PROVENANCE.md", "FIGURES.md"}
