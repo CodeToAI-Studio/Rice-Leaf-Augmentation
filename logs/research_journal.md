@@ -460,3 +460,7 @@ Stopped on purpose at 213/250 before the laptop was unplugged. The run in progre
 - Grad-CAM on CC BY images: python -I tools/gradcam_cc.py -> figures/results/fig8_gradcam_riceleafdiseasebd.{png,svg} (24/24 maps with signal), checked by eye; paragraph written in 4.8 (Supplementary Figure S4).
 - make_results.py --synthetic failed at the manuscript step because synthetic results have no exploratory analyses; fill_results.py now writes "[exploratory: not in the code test]" for sens/x10 tokens in synthetic mode only (real mode still fails on any missing token); new test added. Synthetic run passes and writes MANIFEST_SYNTHETIC_CODE_TEST.md; the real manifest is untouched. pytest: 39 passed.
 - Slide 11 updated with the ten-seed result.
+
+### 2026-12-11 — pre-submission check (step A)
+
+- Checked tokens, typed numbers, citations, cross-references, figure/table numbering, figure files and typography; report in paper/draft/presubmission_check.md. All passed. Fixed: -ise/-ize consistency (5 words), "first author" -> "author". Updated reviewer_objections.md (objections 1 and 12) and practice_questions.md (new question 17) with the ten-seed results. Open for the author: length (~8,700 words), abstract 264 words, "we" vs single author, 15 [AUTHOR] gaps, three bib checks, figure resolution, clean public release.
