@@ -70,6 +70,12 @@ python -I src/data/splits.py external --out data/splits/external
 python -I src/data/cache.py build kaggle munna external   # decodes every image once (~2.8 GB)
 ```
 
+The leakage figure in the paper (about 65% of test images have a copy in training under a random 80/10/10 split) comes from `tools/leak_simulation.py`. It needs only the audit output `results/audit/dup_groups.csv`, not the images, runs in a few seconds, and writes `results/audit/leak_simulation.csv`:
+
+```bash
+python -I tools/leak_simulation.py
+```
+
 **4. Runs.** The run order is fixed and shuffled (seed 20261210); [experiments/run_plan.csv](experiments/run_plan.csv) is the pre-registered list.
 
 ```bash
