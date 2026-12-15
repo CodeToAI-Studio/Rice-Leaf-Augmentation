@@ -31,6 +31,10 @@ Keys (B = block main/a12/a11, fNNN = fraction x100 as 010/025/050/100):
   extconf.B.ARM.fNNN.T.P      share of external class-T images predicted as P (pooled over seeds)
   sens.main.A-C.fNNN.COL      sensitivity analysis (results/exploratory/sensitivity.csv)
   x10.KEY, {{table:N:B:x10}}  the exploratory ten-seed analysis (results/extension_ten_seeds/analysis/)
+  dup.COND.COL, dup.ab.G.COL  the exploratory duplicate extension (results/extension_duplicates/analysis/):
+                              COND as in vs_baseline.csv without "kdup_" (G1_p100, all, rep_G1); G = G1/G2 for
+                              copies - repeats; dup.base.test|ext = baseline mean macro-F1 (%);
+                              {{ci:dup.COND}} / {{ci:dup.ab.G}} on test macro-F1; {{table:dup}} the full table
 """
 from __future__ import annotations
 
@@ -113,6 +117,18 @@ def add_exploratory_keys(V, T, results: Path):
         a, c = [s.strip() for s in r["contrast"].split("-")]
         for k, v in r.items():
             V[f"sens.main.{a}-{c}.{fkey(r['fraction'])}.{k}"] = v
+    dup = results / "extension_duplicates" / "analysis"
+    if (dup / "vs_baseline.csv").exists():
+        T["dup"] = read(dup / "vs_baseline.csv")
+        for r in T["dup"]:
+            for k, v in r.items():
+                V[f"dup.{r['condition'].replace('kdup_', '')}.{k}"] = v
+        for r in read(dup / "copies_vs_repeats.csv"):
+            for k, v in r.items():
+                V[f"dup.ab.{r['comparison'].split()[0]}.{k}"] = v
+        base = [r for r in read(dup / "all_runs.csv") if r["condition"] == "baseline"]
+        V["dup.base.test"] = 100 * float(np.mean([r["test_macro_f1"] for r in base]))
+        V["dup.base.ext"] = 100 * float(np.mean([r["external_macro_f1"] for r in base]))
     ext = results / "extension_ten_seeds" / "analysis"
     if (ext / "contrasts.csv").exists():
         V10, T10 = load(ext, exploratory=False)
@@ -268,8 +284,31 @@ def table(name, block, T):
     raise KeyError(f"unknown table {name!r}")
 
 
+def dup_table(rows):
+    """Every condition of the duplicate extension against the baseline (points of macro-F1)."""
+    def d1(x, sign=False):  # one decimal; a value that rounds to zero prints as 0.0, never -0.0
+        x = round(x, 1) + 0.0
+        return "0.0" if x == 0 else (f"{x:+.1f}" if sign else f"{x:.1f}")
+
+    out = ["| Group | Added | Images | Test change (95% CI) | Bootstrap 95% CI | Holm p | External change (95% CI) |",
+           "|---|---|---:|---|---|---:|---|"]
+    for r in rows:
+        added = "all copies" if r["condition"] == "kdup_all" else (
+            "repeats" if r["study"] == "B" else f"{int(r['step'])}%")
+        holm = fmt(r.get("test_p_holm"), "p") if r.get("test_p_holm") is not None else ""
+        out.append(f"| {r['group_name']} | {added} | {r['added_mean']:.0f} | "
+                   f"{d1(r['test_mean_diff'], True)} ({d1(r['test_ci_low'])} to {d1(r['test_ci_high'])}) | "
+                   f"{d1(r['test_boot_low'])} to {d1(r['test_boot_high'])} | {holm} | "
+                   f"{d1(r['ext_mean_diff'], True)} ({d1(r['ext_ci_low'])} to {d1(r['ext_ci_high'])}) |")
+    return out
+
+
 def resolve(tok, V, T):
     tok = tok.strip()
+    if tok == "table:dup":
+        if "dup" not in T:
+            raise KeyError(f"{tok} (no duplicate-extension analysis)")
+        return "\n".join(dup_table(T["dup"]))
     if tok.startswith("table:"):
         parts = tok.split(":")
         if parts[1] != "d14" and len(parts) not in (3, 4):
@@ -287,6 +326,8 @@ def resolve(tok, V, T):
         base = tok[3:]
         col = "policy_minus_mixed" if base.startswith(("h2.", "x10.h2.")) else "mean_diff"
         keys = [f"{base}.{col}", f"{base}.ci_low", f"{base}.ci_high"]
+        if base.startswith("dup."):
+            keys = [f"{base}.test_mean_diff", f"{base}.test_ci_low", f"{base}.test_ci_high"]
         missing = [k for k in keys if V.get(k) is None]
         if missing:
             raise KeyError(", ".join(missing))
@@ -300,7 +341,8 @@ def resolve(tok, V, T):
 def exploratory_token(tok):
     """Tokens of the exploratory analyses (sensitivity, ten seeds), which a synthetic code test does not have."""
     tok = tok.strip()
-    return tok.startswith(("x10.", "sens.", "ci:x10.")) or (tok.startswith("table:") and tok.endswith(":x10"))
+    return (tok.startswith(("x10.", "sens.", "ci:x10.", "dup.", "ci:dup.")) or tok == "table:dup"
+            or (tok.startswith("table:") and tok.endswith(":x10")))
 
 
 def fill(text, V, T, skip_exploratory=False):

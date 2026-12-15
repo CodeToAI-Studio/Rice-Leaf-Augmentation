@@ -95,6 +95,22 @@ python -I tools/make_results.py --synthetic  # the same pipeline on fake results
 
 It first runs a preflight: every planned run present and complete, configs matching the plan, finite logits, checkpoints and split hashes, one GPU and one software setup, and training code identical to `prereg-v1.0`. It refuses to analyse anything if a planned run is missing (the only allowed gap is the pre-registered cut, with `--accept-cut`). Then it runs the pre-registered analysis (`src/analysis/analyze.py`), figures 1–7 (`src/figures/results_figures.py`), the Grad-CAM figure (`src/figures/gradcam.py`), and writes `MANIFEST_REAL_RESULTS.md` with the SHA-256 of every output (the synthetic code test writes `MANIFEST_SYNTHETIC_CODE_TEST.md` instead, in its own folder). Last, `tools/fill_results.py` fills the `{{...}}` number tokens in the manuscript draft from the analysis files into `paper/draft/manuscript_filled.md`, so no number in the paper is copied by hand; it stops if any token has no value, and never writes synthetic numbers into `paper/`.
 
+**6. Exploratory extensions.** Planned after the pre-registered analysis, each committed before its first run; they do not change the pre-registered results.
+
+```bash
+# Ten seeds (configs/extension_ten_seeds.md)
+python -I tools/run_extension.py run          # 80 more runs of the main block
+python -I tools/analyze_extension.py          # -> results/extension_ten_seeds/analysis/
+
+# The dataset's own copies as augmentation (configs/extension_duplicates.md)
+python -I tools/duplicate_types.py            # classifies each copy -> results/exploratory/duplicate_types.csv
+python -I tools/run_dup_extension.py splits   # split files + leakage check -> data/splits/kaggle_dup/
+python -I tools/run_dup_extension.py check    # retrains one registered run; logits must be byte-identical
+python -I tools/run_dup_extension.py run      # 95 runs (~3.5 h on the RTX 3050)
+python -I tools/analyze_dup_extension.py      # -> results/extension_duplicates/analysis/
+python -I tools/fig_dup_extension.py          # -> figures/results/fig9_duplicate_dose.png
+```
+
 ## Repository map
 
 ```text

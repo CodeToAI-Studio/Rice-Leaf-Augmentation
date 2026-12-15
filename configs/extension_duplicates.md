@@ -128,3 +128,10 @@ These are written down so the results can be compared with them. They are not co
 - 2026-12-15, supervisor: group similar augmentations to reduce the number of experiments; Study D (copies with the `basic` arm) not needed for now.
 - 2026-12-15, resulting design: four groups (flips, rotations, same image, edited); 25% steps, which also give the equal-size comparison without separate runs; the control (Study B) only for the two augmentation groups. 356 planned runs reduced to 96.
 - Not included: repeating the study at 25% of the distinct photos; finer 10% steps (would be 185 runs for Study A). Either can be added only before the first run.
+
+## After the runs (added 2026-12-16; the plan above is unchanged)
+
+- Run 2026-12-15 21:59 to 2026-12-16 01:28: the reproducibility check passed (byte-identical test logits), then all 95 runs finished with no failure or retry. No deviation from the plan.
+- Analysis as planned: `tools/analyze_dup_extension.py` → `results/extension_duplicates/analysis/` (report.md, vs_baseline.csv, copies_vs_repeats.csv, all_runs.csv). Figure: `tools/fig_dup_extension.py` → `figures/results/fig9_duplicate_dose.png`.
+- Training times are not compared: the GPU's speed changed during the night independently of the condition.
+- Reported in the paper as Sections 3.8, 4.10 and 5.8, Supplementary Tables S7–S8 and Figure S5.

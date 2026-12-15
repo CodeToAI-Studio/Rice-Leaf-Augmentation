@@ -197,6 +197,7 @@ def main(argv=None):
     for r in con:
         L.append(f"| {r['condition'].replace('kdup_', '')} | " + " | ".join(f2(r[f'f1_{c}'], 1) for c in classes) + " |")
     (out / "report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8")
     print("\n".join(L))
     return 0
 
