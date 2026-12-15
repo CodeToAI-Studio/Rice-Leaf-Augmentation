@@ -1,0 +1,20 @@
+{
+ "condition": "kdup_G1_p050",
+ "seed": 123,
+ "registered_split": "data/splits/kaggle/seed123.csv",
+ "registered_sha256": "e973ce5a553ecfd4f303eb8cb43b3edcdbf295f268db556c8793d35289a3b25c",
+ "added": 172,
+ "added_by_class": {
+  "BLB": 72,
+  "BS": 22,
+  "LB": 24,
+  "LS": 54
+ },
+ "usable_in_group": {
+  "G1": 343,
+  "G2": 272,
+  "G3": 128,
+  "G4": 95
+ },
+ "order_seed": "kdup-123-<group>"
+}

@@ -1,0 +1,20 @@
+{
+ "condition": "kdup_rep_G1",
+ "seed": 42,
+ "registered_split": "data/splits/kaggle/seed42.csv",
+ "registered_sha256": "501e6e2ce696bd98c6eab7614a50d9e622eb2a2c7f07c39db022068d646b396b",
+ "added": 357,
+ "added_by_class": {
+  "BLB": 151,
+  "BS": 48,
+  "LB": 48,
+  "LS": 110
+ },
+ "usable_in_group": {
+  "G1": 357,
+  "G2": 287,
+  "G3": 144,
+  "G4": 71
+ },
+ "order_seed": "kdup-42-<group>"
+}

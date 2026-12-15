@@ -1,0 +1,22 @@
+{
+ "condition": "kdup_all",
+ "seed": 456,
+ "registered_split": "data/splits/kaggle/seed456.csv",
+ "registered_sha256": "45704ce40bedf922d7df59db18cb5dfc5807f7933f0137992f4aae61fa7728ba",
+ "added": 818,
+ "added_by_class": {
+  "BLB": 187,
+  "BS": 120,
+  "H": 51,
+  "LB": 94,
+  "LS": 178,
+  "NBS": 188
+ },
+ "usable_in_group": {
+  "G1": 338,
+  "G2": 234,
+  "G3": 140,
+  "G4": 106
+ },
+ "order_seed": "kdup-456-<group>"
+}

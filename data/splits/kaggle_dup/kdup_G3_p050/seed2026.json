@@ -1,0 +1,22 @@
+{
+ "condition": "kdup_G3_p050",
+ "seed": 2026,
+ "registered_split": "data/splits/kaggle/seed2026.csv",
+ "registered_sha256": "f291e20ab46a94e9aa7874eb2030c8715573317df0e909a535d8855a9adacc74",
+ "added": 74,
+ "added_by_class": {
+  "BLB": 15,
+  "BS": 7,
+  "H": 18,
+  "LB": 2,
+  "LS": 23,
+  "NBS": 9
+ },
+ "usable_in_group": {
+  "G1": 362,
+  "G2": 278,
+  "G3": 147,
+  "G4": 114
+ },
+ "order_seed": "kdup-2026-<group>"
+}
