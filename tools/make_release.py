@@ -47,7 +47,7 @@ KEEP = [
     r"^data/raw/DOWNLOADS\.md$", r"^data/\.gitkeep$", r"^models/\.gitkeep$",
     r"^logs/(research_journal\.md|deviations\.md|data_audit_[^/]*\.md|duplicate_report\.md"
     r"|biology_check_[^/]*\.md|pilot_[^/]*\.md|pilot_run\.log|main_runs\.log|extension_runs\.log"
-    r"|extension_failures\.csv|make_results_[^/]*\.log)$",
+    r"|extension_failures\.csv|dup_extension_runs\.log|dup_extension_failures\.csv|make_results_[^/]*\.log)$",
     r"^references/(research_project\.bib|search_log_[^/]*\.md)$",
     r"^(README\.md|LICENSE|LICENSE-DATA\.md|CITATION\.cff|requirements\.txt|\.gitignore)$",
 ]
@@ -190,6 +190,7 @@ The figure files keep the names the scripts give them; this table maps them to t
 | Supplementary Figure S2 | `figures/results/fig4_confusion.{png,svg}` |
 | Supplementary Figure S3 | `figures/results/fig5_reliability.{png,svg}` |
 | Supplementary Figure S4 | `figures/results/fig8_gradcam_riceleafdiseasebd.{png,svg}` (images: Munna et al., RiceLeafDiseaseBD, CC BY 4.0) |
+| Supplementary Figure S5 | `figures/results/fig9_duplicate_dose.{png,svg}` (exploratory duplicate extension) |
 
 `tools/make_results.py` also writes `figures/results/fig8_gradcam.*` (the same maps on primary-dataset
 images) from your own download; it is not distributed because that dataset's licence is not stated.
