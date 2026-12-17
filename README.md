@@ -1,8 +1,8 @@
 # Data augmentation under limited training data: rice leaf disease classification
 
-Does a basic augmentation pipeline do as well as advanced ones (AutoAugment, MixUp/CutMix) when only 10–100% of the training data is available, and what does each cost to train? This repository holds the pre-registered protocol, the code, the data splits and the experiment records for that study.
+Does a basic augmentation pipeline do as well as advanced ones (AutoAugment, MixUp/CutMix) when only 10–100% of the training data is available, and what does each cost to train? This repository holds the pre-specified protocol, the code, the data splits and the experiment records for that study.
 
-**Status (2026-12-11).** The protocol was locked and tagged `prereg-v1.0` (commit `08a89ac`) before any run. All 250 runs finished on 2026-12-11 and the pre-registered analysis has been run: see [results/analysis/report.md](results/analysis/report.md) and `figures/results/`. Two runs were retrained after a power cut, with identical logits (deviation D-1, [logs/deviations.md](logs/deviations.md)).
+**Status (2026-12-11).** The protocol was locked and tagged `prereg-v1.0` (commit `08a89ac`) before any run. All 250 runs finished on 2026-12-11 and the pre-specified analysis has been run: see [results/analysis/report.md](results/analysis/report.md) and `figures/results/`. Two runs were retrained after a power cut, with identical logits (deviation D-1, [logs/deviations.md](logs/deviations.md)).
 
 ## Design
 
@@ -76,7 +76,7 @@ The leakage figure in the paper (about 65% of test images have a copy in trainin
 python -I tools/leak_simulation.py
 ```
 
-**4. Runs.** The run order is fixed and shuffled (seed 20261210); [experiments/run_plan.csv](experiments/run_plan.csv) is the pre-registered list.
+**4. Runs.** The run order is fixed and shuffled (seed 20261210); [experiments/run_plan.csv](experiments/run_plan.csv) is the pre-specified list.
 
 ```bash
 python -I src/run_plan.py status
@@ -93,9 +93,9 @@ python -I tools/make_results.py              # writes results/analysis/ and figu
 python -I tools/make_results.py --synthetic  # the same pipeline on fake results, as a code test
 ```
 
-It first runs a preflight: every planned run present and complete, configs matching the plan, finite logits, checkpoints and split hashes, one GPU and one software setup, and training code identical to `prereg-v1.0`. It refuses to analyse anything if a planned run is missing (the only allowed gap is the pre-registered cut, with `--accept-cut`). Then it runs the pre-registered analysis (`src/analysis/analyze.py`), figures 1–7 (`src/figures/results_figures.py`), the Grad-CAM figure (`src/figures/gradcam.py`), and writes `MANIFEST_REAL_RESULTS.md` with the SHA-256 of every output (the synthetic code test writes `MANIFEST_SYNTHETIC_CODE_TEST.md` instead, in its own folder). Last, `tools/fill_results.py` fills the `{{...}}` number tokens in the manuscript draft from the analysis files into `paper/draft/manuscript_filled.md`, so no number in the paper is copied by hand; it stops if any token has no value, and never writes synthetic numbers into `paper/`.
+It first runs a preflight: every planned run present and complete, configs matching the plan, finite logits, checkpoints and split hashes, one GPU and one software setup, and training code identical to `prereg-v1.0`. It refuses to analyse anything if a planned run is missing (the only allowed gap is the pre-specified cut, with `--accept-cut`). Then it runs the pre-specified analysis (`src/analysis/analyze.py`), figures 1–7 (`src/figures/results_figures.py`), the Grad-CAM figure (`src/figures/gradcam.py`), and writes `MANIFEST_REAL_RESULTS.md` with the SHA-256 of every output (the synthetic code test writes `MANIFEST_SYNTHETIC_CODE_TEST.md` instead, in its own folder). Last, `tools/fill_results.py` fills the `{{...}}` number tokens in the manuscript draft from the analysis files into `paper/draft/manuscript_filled.md`, so no number in the paper is copied by hand; it stops if any token has no value, and never writes synthetic numbers into `paper/`.
 
-**6. Exploratory extensions.** Planned after the pre-registered analysis, each committed before its first run; they do not change the pre-registered results.
+**6. Exploratory extensions.** Planned after the pre-specified analysis, each committed before its first run; they do not change the pre-specified results.
 
 ```bash
 # Ten seeds (configs/extension_ten_seeds.md)
