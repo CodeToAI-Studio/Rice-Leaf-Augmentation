@@ -2,7 +2,7 @@
 
 Does a basic augmentation pipeline do as well as advanced ones (AutoAugment, MixUp/CutMix) when only 10–100% of the training data is available, and what does each cost to train? This repository holds the pre-specified protocol, the code, the data splits and the experiment records for that study.
 
-**Status (2026-12-11).** The protocol was locked and tagged `prereg-v1.0` (commit `08a89ac`) before any run. All 250 runs finished on 2026-12-11 and the pre-specified analysis has been run: see [results/analysis/report.md](results/analysis/report.md) and `figures/results/`. Two runs were retrained after a power cut, with identical logits (deviation D-1, [logs/deviations.md](logs/deviations.md)).
+**Status (2026-12-11).** The protocol was locked and tagged `prereg-v1.0` (commit `be17d04` in this public history; see [PROVENANCE.md](PROVENANCE.md)) before any run. All 250 runs finished on 2026-12-11 and the pre-specified analysis has been run: see [results/analysis/report.md](results/analysis/report.md) and `figures/results/`. Two runs were retrained after a power cut, with identical logits (deviation D-1, [logs/deviations.md](logs/deviations.md)).
 
 ## Design
 
@@ -119,15 +119,14 @@ data/raw/        downloaded datasets (not in git)
 data/splits/     split files, one per seed, each with a JSON summary
 data/processed/  image cache (not in git)
 experiments/     run plan; per-run config and epoch logs
-figures/         audit, augmentation examples, results
-logs/            research journal, data audit, pilot, power settings, run log
+figures/         audit, augmentation examples, results (paper numbering: FIGURES.md)
+logs/            research journal, data audit, pilot, deviations, run logs
 models/          checkpoints (not in git)
-paper/           manuscript draft
-references/      BibTeX and reading notes (PDFs are not in git)
+references/      BibTeX and the literature search log
 results/         audit outputs, per-run metrics and logits, analysis
 src/             audit, splits, cache, pipelines, models, metrics, training, analysis, figures
 tests/           leakage, pipeline, analysis, figure and preflight tests
-tools/           results pipeline; a helper that restores the laptop lid setting after the runs
+tools/           results pipeline, exploratory analyses, manuscript filler, this release builder
 ```
 
 ## Research integrity
@@ -140,12 +139,8 @@ tools/           results pipeline; a helper that restores the laptop lid setting
 
 ## Licence
 
-The code (`src/`, `tools/`, `tests/`, `configs/` and the scripts in `paper/`) is released under the [MIT License](LICENSE), copyright (c) 2026 Keshab Upadhyay. The split files, audit outputs, per-run results and analysis outputs, and the figures made by this project are released under [CC BY 4.0](LICENSE-DATA.md). Neither licence covers the images of any dataset, which keep their owners' terms (see [Data](#data)); the trained model files, which are not part of the repository; or the manuscript text. Details, including the CC BY images inside some figures, are in [LICENSE-DATA.md](LICENSE-DATA.md).
+The code (`src/`, `tools/`, `tests/`, `configs/`) is released under the [MIT License](LICENSE), copyright (c) 2026 Keshab Upadhyay. The split files, audit outputs, per-run results and analysis outputs, and the figures made by this project are released under [CC BY 4.0](LICENSE-DATA.md). Neither licence covers the images of any dataset, which keep their owners' terms (see [Data](#data)); the trained model files, which are not part of the repository; or the manuscript text. Details, including the CC BY images inside some figures, are in [LICENSE-DATA.md](LICENSE-DATA.md).
 
-## Before a public release
+## History of this repository
 
-[AUTHOR] To do before the repository is made public:
-- Optional: have `tools/make_results.py` record full 64-character SHA-256 values in `results/analysis/MANIFEST_REAL_RESULTS.md` (it currently records the first 16 characters, which is enough to detect changes; git keeps the full history).
-- Create the GitHub repository (suggested: https://github.com/CodeToAI-Studio/rice-leaf-augmentation) and archive the tagged release on Zenodo for a DOI.
-- Add the preprint to `CITATION.cff` as `preferred-citation` once it exists.
-- Leave out the figures that show thumbnails of primary-dataset (Kaggle) images: the audit comparison sheets involving `kaggle` in `figures/audit/`, `figures/augmentation/aug_examples_kaggle.png` and the Grad-CAM figure `figures/results/fig8_gradcam.*`. They are in this repository's history since commit `08a89ac`.
+This public repository keeps the full commit history of the working repository, including the `prereg-v1.0` tag, with some files removed from every commit (figures showing images of the unlicensed primary dataset, and private working notes). What was removed, and a map from the original commit ids to the ones here, are in [PROVENANCE.md](PROVENANCE.md).
