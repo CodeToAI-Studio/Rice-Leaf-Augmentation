@@ -207,7 +207,10 @@ def fmt(v, spec=None):
 
 
 def ci_text(mean, lo, hi):
-    return f"{mean:+.1f} points (95% CI {lo:.1f} to {hi:.1f})"
+    m = f"{mean:+.1f}"
+    if m in ("+0.0", "-0.0"):  # a mean that rounds to zero prints as 0.0, never -0.0 or +0.0
+        m = "0.0"
+    return f"{m} points (95% CI {lo:.1f} to {hi:.1f})"
 
 
 def pm(mean, sd, pct=True):
